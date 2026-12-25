@@ -1,6 +1,8 @@
 # 保护区守护者 · Conservancy Guardian
 
-一款野生动物保护区经营策略游戏（第一年试玩版，中文）。
+一款野生动物保护区经营策略游戏（第一年试玩版，中文和英文）。点右上角的 EN 按钮切换语言。
+
+A wildlife conservancy management game (first-year playtest). Play in English: https://lionman822.github.io/conservancyguardian/#en
 
 你刚接手虚构的"马赛马拉狮子保护地"：五千英亩退化的草场，八个人的巡护队，一座十间房的营地。用一年时间照顾好动物、土地主和客人，看看狮群愿不愿意留下来。
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>保护区守护者</title>
-<meta name="claude:search" content="野生动物保护区经营策略游戏原型。玩家管理马赛马拉一个虚构的私人保护区，每月派巡护、谈放牧、定旅游规则、支持学校，并在实时地图上指挥巡护队带开牛群、清除钢丝套。狮群会产崽、幼狮可能死亡，栖息地变好时会出现花豹和猎豹。野外手绘测绘图风格，一局十二个月，约十五分钟。">
+<meta name="claude:search" content="野生动物保护区经营策略游戏原型。玩家管理马赛马拉一个虚构的私人保护区，每月派巡护、谈放牧、定旅游规则、支持学校，并在实时地图上指挥巡护队带开牛群、清除钢丝套。狮群会产崽、幼狮可能死亡，栖息地变好时会出现花豹和猎豹。野外手绘测绘图风格，一局十二个月，约十五分钟。可切换英文。Conservancy Guardian: a wildlife conservancy management game with an English version.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* 一张测绘图占主位，右侧（手机在下方）是经理的工作簿 */
@@ -49,6 +49,13 @@ h1,h2,h3,p{margin:0}
 .cats svg{width:46px;height:46px;display:block}
 .cats b{display:block;font-size:15px;font-weight:600;line-height:1.4}.cats span{display:block;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .h3{font-size:19px;font-weight:900;margin:24px 0 4px}
+.lg{min-width:52px;min-height:44px;padding:4px 12px;border:1px solid var(--ink-2);border-radius:3px;background:#fbf4de;font-weight:600;font-size:15px}
+.ov>.lg{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:2}
+.bar{align-items:center}.kr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.rep>.kick{padding-right:70px;min-height:44px}
+:lang(en) .catd summary::after{content:"Open"}:lang(en) .catd[open] summary::after{content:"Close"}
+:lang(en) .it.on strong::after{content:"  · chosen"}
+:lang(en) .it small{flex:none}:lang(en) .why li{grid-template-columns:92px 1fr}
 .pan{background:var(--sheet);border:1px solid var(--rule);padding:18px}
 .pan h2{font-size:22px;font-weight:900;line-height:1.35;text-wrap:balance}
 .pan h2+p,.lead{margin-top:8px}
@@ -81,7 +88,7 @@ h1,h2,h3,p{margin:0}
 .sum b{font-family:var(--mono);font-weight:500}
 .acc{margin-top:8px;font-size:15px}
 .ln{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d8c79a;padding:7px 0;font-size:15px}
-.ln b{font:500 15px var(--mono);white-space:nowrap}
+.ln b{font:500 15px var(--mono);white-space:nowrap;flex:none}
 .why{margin:14px 0 0;padding:0;list-style:none;font-size:15px}
 .why li{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #d8c79a}
 .why li b{font-weight:600}
@@ -114,11 +121,11 @@ h1,h2,h3,p{margin:0}
 .quote small{display:block;font-size:14px;color:var(--ink-2)}
 .share{margin-top:24px;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center}
 .share img{width:100%;display:block;border:1px solid var(--rule)}
-@media(max-width:820px){.main,.inc,.intro,.rg{grid-template-columns:minmax(0,1fr)}.mapw{position:static}.app{gap:10px}.pan{padding:15px}.intro{align-items:start;align-content:start;gap:20px}.intro canvas{aspect-ratio:1.5;object-fit:cover}.inc{gap:10px}.gs{position:sticky;top:0;z-index:5}.g{padding:6px 8px 7px}.g b{font-size:17px}.g em{display:block;margin:0;line-height:1.1}.bar h1{display:none}.zi{min-height:66px}.ov{padding-top:10px}}
-@media(max-width:560px){.share{grid-template-columns:1fr}.share img{max-width:280px}}
+@media(max-width:820px){.main,.inc,.intro,.rg{grid-template-columns:minmax(0,1fr)}.mapw{position:static}.app{gap:10px}.pan{padding:15px}.intro{align-items:start;align-content:start;gap:20px}.intro canvas{aspect-ratio:1.5;object-fit:cover}.inc{gap:10px}.gs{position:sticky;top:0;z-index:5}.g{padding:6px 8px 7px}.g b{font-size:17px}.g em{display:block;margin:0;line-height:1.1}.bar h1{display:none}.bar{flex-wrap:nowrap;gap:9px}.bar .mon,.bar .sea{white-space:nowrap}.pips{gap:3px}.pips i{width:8px;height:8px}.zi{min-height:66px}.ov{padding-top:10px}}
+@media(max-width:560px){:lang(en) .tabs{grid-template-columns:repeat(3,1fr)}:lang(en) .tabs button:nth-child(4){border-left:0}:lang(en) .tabs button:nth-child(n+4){border-top:1px solid var(--rule)}:lang(en) .g{padding-inline:6px}:lang(en) .opt small{white-space:normal}.share{grid-template-columns:1fr}.share img{max-width:280px}}
 </style></head><body>
 <div class="app" id="app">
-  <div class="bar"><h1>保护区守护者</h1><span class="mon" id="mon"></span><span class="sea" id="sea"></span><span class="pips" id="pips" aria-hidden="true"></span></div>
+  <div class="bar"><h1 id="ttl">保护区守护者</h1><span class="mon" id="mon"></span><span class="sea" id="sea"></span><span class="pips" id="pips" aria-hidden="true"></span><span data-lgs></span></div>
   <div class="gs" id="gs"></div>
   <div class="main">
     <div class="mapw"><canvas id="gm" role="img" aria-label="保护区总图，分成九个片区"></canvas><p class="zi" id="zi"></p><details class="catd" id="cats"></details></div>
@@ -128,9 +135,20 @@ h1,h2,h3,p{margin:0}
 <div class="ov" id="intro"></div>
 <div class="ov" id="incOv" hidden><div class="inc">
   <div id="simMap"><canvas id="simCv" role="img" aria-label="片区实时地图，点击指挥巡护队"></canvas><div class="hud" id="hud"></div></div>
-  <div><p class="kick" id="incK"></p><div class="msg" id="incM" aria-live="polite"></div><div class="tms" id="incT"></div><div class="row" id="incC"></div><p class="how" id="incH"></p><div id="incR"></div></div>
+  <div><div class="kr"><p class="kick" id="incK"></p><span data-lgs></span></div><div class="msg" id="incM" aria-live="polite"></div><div class="tms" id="incT"></div><div class="row" id="incC"></div><p class="how" id="incH"></p><div id="incR"></div></div>
 </div></div>
 <div class="ov" id="repOv" hidden></div>
+<script>
+/* 双语：每段文字同时带着中英文，写成 \uE000中文\uE001English\uE002，显示时才取其中一种 */
+const LG={en:location.hash==='#en'};try{const v=localStorage.getItem('guardian.lang');if(v&&!LG.en)LG.en=v==='en'}catch(e){}
+const TR=(z,e)=>'\uE000'+z+'\uE001'+e+'\uE002',MK=/\uE000([^\uE000-\uE002]*)\uE001([^\uE000-\uE002]*)\uE002/g;
+const X=s=>{s=String(s);while(s.includes('\uE000')){const o=s.replace(MK,(_,z,e)=>LG.en?e:z);if(o===s)break;s=o}
+  return LG.en?s.replace(/\b1 (herder |)(cub|snare|month|animal|gift|household|adult)s\b/g,'1 $1$2').replace(/ {2,}/g,' ').replace(/[“”]/g,'"'):s};
+function retext(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);for(let n=root;n;n=w.nextNode()){
+  if(n.nodeType===3){if(n.data.includes('\uE000'))n.raw=n.data;if(n.raw!==undefined){const v=X(n.raw);if(n.data!==v)n.data=v}}
+  else for(const a of['aria-label','alt']){const v=n.getAttribute(a);if(v&&v.includes('\uE000'))(n.rawA=n.rawA||{})[a]=v;if(n.rawA&&n.rawA[a]){const t=X(n.rawA[a]);if(t!==v)n.setAttribute(a,t)}}}}
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.isConnected)retext(n)}).observe(document.body,{childList:true,subtree:true});
+</script>
 <script>
 const Sim=(()=>{
 /* ===================== 基础 ===================== */
@@ -900,13 +918,13 @@ function start(cfg){
     const an=Math.atan2(c.y-b.y,c.x-b.x)+rnd(-1.1,1.1),D=(cfg.collar?520:R0(360,440));let l=clampPt(c.x+Math.cos(an)*D,c.y+Math.sin(an)*D);if(!landOK(l.x,l.y))l=landAt(l.x,l.y,120);
     inc.lions=[];for(let i=0;i<(cfg.lions||3);i++){const p=landAt(l.x,l.y,26);inc.lions.push(mk('lion',p.x,p.y,{grp:'L0',state:'rest',hunger:.9,decided:true}))}
     lionForce=T+400;inc.next=T+2;foc=c;
-    inc.msg=cfg.collar?'项圈信号显示，狮群正朝牛群移动':'牧民打来电话：附近有狮子的动静';
+    inc.msg=cfg.collar?'\uE000项圈信号显示，狮群正朝牛群移动\uE001The collar signal shows the pride moving towards the cattle\uE002':'\uE000牧民打来电话：附近有狮子的动静\uE001A herder calls: there are lions nearby\uE002';
   }else{
     T=8.5*60;SEED=(Math.random()*2147483647)|0;inc.areas=[];
     for(let i=0;i<3;i++){let c;for(let k=0;k<200;k++){c=randSpot('impala');if(inMap(c.x,c.y,380)&&inc.areas.every(a=>Math.hypot(a.x-c.x,a.y-c.y)>620))break}inc.areas.push({x:c.x,y:c.y,r:230})}
     const n=cfg.snares||6;for(let i=0;i<n;i++){const a=inc.areas[i%3];let p;for(let k=0;k<80;k++){const q=nearSpot('impala',a.x,a.y,a.r*.85);if(q&&inc.snares.every(s=>Math.hypot(s.x-q.x,s.y-q.y)>90)){p=q;break}}p=p||landAt(a.x,a.y,a.r*.7);inc.snares.push({x:p.x,y:p.y,seen:false,st:'set',w:0})}
     for(const a of inc.areas){const s=nearSpot('impala',a.x,a.y,300)||a;mkHerd('impala',s,rint(4,7));if(chance(.7)){const q=nearSpot('dikdik',a.x,a.y,260);if(q)mkHerd('dikdik',q,2,{r:10})}}
-    inc.next=T+24;foc={x:W/2,y:W/2};inc.end=T+95;inc.msg='线报：三处灌丛里可能有钢丝套';
+    inc.next=T+24;foc={x:W/2,y:W/2};inc.end=T+95;inc.msg='\uE000线报：三处灌丛里可能有钢丝套\uE001Tip-off: there may be snares in three thickets\uE002';
   }
   teams=cfg.teams.map((q,i)=>{let p;if(q.near){p=landAt(foc.x+rnd(-1,1)*560,foc.y+rnd(-1,1)*560,220)}else{const s=[{x:40,y:foc.y},{x:W-40,y:foc.y},{x:foc.x,y:40},{x:foc.x,y:W-40}].sort((a,b)=>Math.hypot(a.x-foc.x,a.y-foc.y)-Math.hypot(b.x-foc.x,b.y-foc.y))[i%4];p=landAt(s.x,s.y,40)}
     return{i,name:q.name,by:q.by,mgr:q.mgr,x:p.x,y:p.y,tx:p.x,ty:p.y,hx:1,hy:0,sp:spd[q.by]*(q.mgr?1.12:1),wait:q.near?0:3,moving:false,ord:false}});
@@ -920,49 +938,49 @@ function finish(win,txt){if(inc.done)return;inc.done=true;inc.win=win;inc.txt=tx
 function incStep(dt){inc.t+=dt;
   for(const q of teams){if(q.wait>0){q.wait-=dt;continue}
     if(q.moving){const wet=habAt(q.x,q.y),k=wet===RIVER?.35:wet===WOOD?(q.by==='truck'?.6:.85):wet===BUSH?.85:1,d=moveTo(q,q.tx,q.ty,q.sp*k,dt);if(d<2)q.moving=false}}
-  if(inc.kind==='cattle'){const h=inc.herd,H=inc.herder;let cx=0,cy=0,n=0;for(const m of h.m)if(alive(m)){cx+=m.x;cy+=m.y;n++}if(!n){finish(false,'牛群散失');return}cx/=n;cy/=n;
-    const esc=teams.filter(q=>Math.hypot(q.x-h.cx,q.y-h.cy)<130);inc.escort=esc.length;for(const q of teams)q.esc=esc.includes(q);if(inc.said&&!esc.length&&!inc.lostMsg){inc.lostMsg=1;inc.said=0;inc.msg='巡护队离开了，牛群停在原地。点牛群，让队伍回去'}if(esc.length)inc.lostMsg=0;
+  if(inc.kind==='cattle'){const h=inc.herd,H=inc.herder;let cx=0,cy=0,n=0;for(const m of h.m)if(alive(m)){cx+=m.x;cy+=m.y;n++}if(!n){finish(false,'\uE000牛群散失\uE001The herd has scattered\uE002');return}cx/=n;cy/=n;
+    const esc=teams.filter(q=>Math.hypot(q.x-h.cx,q.y-h.cy)<130);inc.escort=esc.length;for(const q of teams)q.esc=esc.includes(q);if(inc.said&&!esc.length&&!inc.lostMsg){inc.lostMsg=1;inc.said=0;inc.msg='\uE000巡护队离开了，牛群停在原地。点牛群，让队伍回去\uE001The patrol has left and the herd has stopped. Tap the herd to send the team back\uE002'}if(esc.length)inc.lostMsg=0;
     const v=esc.length?(esc.length>1?17:11.5):0;if(v){const dx=inc.boma.x-h.cx,dy=inc.boma.y-h.cy,d=Math.hypot(dx,dy)||1,s=Math.min(d,v*dt);h.cx+=dx/d*s;h.cy+=dy/d*s;h.act=true;
       for(const m of h.m)if(m.state==='graze'||m.state==='rest'||m.state==='return'){m.ox2=m.ox2===undefined?rnd(-22,22):m.ox2;m.oy2=m.oy2===undefined?rnd(-22,22):m.oy2;m.state='graze';m.wait=0;const td=Math.hypot(h.cx+m.ox2-m.x,h.cy+m.oy2-m.y);if(td>2)moveTo(m,h.cx+m.ox2,h.cy+m.oy2,v+Math.min(10,td*.2),dt)}
       for(const q of esc)if(!q.moving){q.tx=h.cx-dx/d*34+q.i*16;q.ty=h.cy-dy/d*34+q.i*10;if(Math.hypot(q.tx-q.x,q.ty-q.y)>4)moveTo(q,q.tx,q.ty,Math.min(q.sp,v+14),dt)}
-      if(!inc.said){inc.said=1;inc.msg='会合了！正和牧民一起把牛群带回牛棚'}}
+      if(!inc.said){inc.said=1;inc.msg='\uE000会合了！正和牧民一起把牛群带回牛棚\uE001Together now! Walking the herd home with the herder\uE002'}}
     if(Math.hypot(h.cx+14-H.x,h.cy+10-H.y)>3)moveTo(H,h.cx+14,h.cy+10,22,dt);
     // 狮子盯上最近的一头牛；有巡护队护送时更容易放弃
     const L=inc.lions.filter(alive),busy=L.some(l=>l.hunt);let ld=1e9;for(const l of L)ld=Math.min(ld,Math.hypot(l.x-h.cx,l.y-h.cy));inc.ld=ld;
     for(const l of L)l.hide=!seenBy(l);
-    if(L.some(l=>!l.hide)&&!inc.saw){inc.saw=1;if(!inc.said)inc.msg='看见狮子了，正朝牛群潜行'}
+    if(L.some(l=>!l.hide)&&!inc.saw){inc.saw=1;if(!inc.said)inc.msg='\uE000看见狮子了，正朝牛群潜行\uE001Lions in sight, stalking the herd\uE002'}
     if(!busy&&T>inc.next&&L.length){const q=h.m.filter(alive).sort((a,b)=>dist(a,L[0])-dist(b,L[0]))[0];if(q)startHunt(L.filter(l=>l.state!=='retreat'),q,'lion');inc.next=T+7}
     if(busy)inc.next=T+5;
-    if(inc.escort&&ld<240){inc.dg=(inc.dg||0)+dt*(inc.escort>1?1.5:1);if(inc.dg>22){for(const l of L){if(l.hunt)endHunt(l.hunt)}lionForce=-1;inc.next=Infinity;leaveTo(L);finish(true,'狮子看见牛群有人护送，转头去找野生猎物了');return}}
-    if(h.m.filter(alive).length<h.initN){inc.lost=h.initN-h.m.filter(alive).length;finish(false,'狮子捕到了一头牛');return}
-    if(Math.hypot(h.cx-inc.boma.x,h.cy-inc.boma.y)<26){finish(true,'牛群平安回到牛棚');return}
-    if(inc.t>150){finish(true,'狮子没有找到机会，离开了');return}
+    if(inc.escort&&ld<240){inc.dg=(inc.dg||0)+dt*(inc.escort>1?1.5:1);if(inc.dg>22){for(const l of L){if(l.hunt)endHunt(l.hunt)}lionForce=-1;inc.next=Infinity;leaveTo(L);finish(true,'\uE000狮子看见牛群有人护送，转头去找野生猎物了\uE001The lions saw the escort and turned away to look for wild prey\uE002');return}}
+    if(h.m.filter(alive).length<h.initN){inc.lost=h.initN-h.m.filter(alive).length;finish(false,'\uE000狮子捕到了一头牛\uE001The lions took a cow\uE002');return}
+    if(Math.hypot(h.cx-inc.boma.x,h.cy-inc.boma.y)<26){finish(true,'\uE000牛群平安回到牛棚\uE001The herd is safely back in the enclosure\uE002');return}
+    if(inc.t>150){finish(true,'\uE000狮子没有找到机会，离开了\uE001The lions found no opening and left\uE002');return}
   }else{const R=inc.cfg.gear?125:88;
-    for(const s of inc.snares){if(s.st!=='set')continue;if(!s.seen&&nearTeam(s.x,s.y,R)){s.seen=true;inc.msg='发现一个钢丝套，靠近清除'}
-      const q=teams.find(q=>Math.hypot(q.x-s.x,q.y-s.y)<(s.seen?34:12));if(q){s.w+=dt*(inc.cfg.raise?1.4:1);if(s.w>2.2){s.st='ok';inc.cleared++;inc.msg='清除了一个钢丝套，还剩 '+inc.snares.filter(s=>s.st==='set').length+' 个'}}}
+    for(const s of inc.snares){if(s.st!=='set')continue;if(!s.seen&&nearTeam(s.x,s.y,R)){s.seen=true;inc.msg='\uE000发现一个钢丝套，靠近清除\uE001A snare! Move closer to clear it\uE002'}
+      const q=teams.find(q=>Math.hypot(q.x-s.x,q.y-s.y)<(s.seen?34:12));if(q){s.w+=dt*(inc.cfg.raise?1.4:1);if(s.w>2.2){s.st='ok';inc.cleared++;inc.msg='\uE000清除了一个钢丝套，还剩 \uE001Snare cleared; \uE002'+inc.snares.filter(s=>s.st==='set').length+'\uE000 个\uE001 left\uE002'}}}
     if(T>inc.next){inc.next=T+rnd(13,21);const S=inc.snares.filter(s=>s.st==='set'&&!s.go);if(S.length){const s=pick(S);let b=null,bd=520;for(const a of A)if(SMALL.includes(a.sp)&&alive(a)&&!a.go&&a.state!=='flee'){const d=dist(a,s);if(d<bd){bd=d;b=a}}if(b){b.go=s;s.go=b}}}
     for(const a of A){const s=a.go;if(!s)continue;if(s.st!=='set'||!alive(a)){a.go=null;s.go=null;continue}
       if(nearTeam(a.x,a.y,60)){a.go=null;s.go=null;continue}
-      if(a.state==='avoid'||a.state==='flee')continue;a.state='graze';a.wait=2;if(moveTo(a,s.x,s.y,8.5,dt)<3){s.st='bad';s.seen=true;s.sp=a.sp;a.dead=true;inc.caught++;inc.msg=SP[a.sp].zh+'踩中了钢丝套'}}
+      if(a.state==='avoid'||a.state==='flee')continue;a.state='graze';a.wait=2;if(moveTo(a,s.x,s.y,8.5,dt)<3){s.st='bad';s.seen=true;s.sp=a.sp;a.dead=true;inc.caught++;inc.msg=TR(SP[a.sp].zh,SP[a.sp].en)+'\uE000踩中了钢丝套\uE001 stepped into a snare\uE002'}}
     const left=inc.snares.filter(s=>s.st==='set').length;
-    if(!left){finish(inc.caught<=1,inc.caught?'钢丝套已清完，但有 '+inc.caught+' 只动物被套住':'钢丝套全部清除，没有动物受伤');return}
-    if(T>inc.end){finish(false,'天黑前没能清完，还剩 '+left+' 个钢丝套');return}}
+    if(!left){finish(inc.caught<=1,inc.caught?'\uE000钢丝套已清完，但有 \uE001Snares cleared, but \uE002'+inc.caught+'\uE000 只动物被套住\uE001 animals were caught\uE002':'\uE000钢丝套全部清除，没有动物受伤\uE001All snares cleared, and no animals hurt\uE002');return}
+    if(T>inc.end){finish(false,'\uE000天黑前没能清完，还剩 \uE001Ran out of daylight; still set: \uE002'+left+'\uE000 个钢丝套\uE001 snares\uE002');return}}
   if(inc.auto)autoPlay()}
 function autoPlay(){if(inc.kind==='cattle'){if(inc.lag===undefined)inc.lag=rnd(5,19);if(inc.t>inc.lag)for(const q of teams)if(!q.ord)order(q.i,inc.herd.cx,inc.herd.cy)}
   else for(const q of teams){if(q.moving)continue;const s=inc.snares.filter(s=>s.st==='set'&&s.seen).sort((a,b)=>dist(a,q)-dist(b,q))[0];if(s&&dist(s,q)>25){order(q.i,s.x,s.y);continue}if(s)continue;
     const a=inc.areas[(q.i+Math.floor(inc.t/22))%3],an=rnd(6.283),r=rnd(a.r);order(q.i,a.x+Math.cos(an)*r,a.y+Math.sin(an)*r)}}
 function drawInc(now){if(!inc)return;const z=Math.max(.9,Z),X0=VX*K,Y0=VY*K;
   ctx.setTransform(dpr,0,0,dpr,-X0*dpr,-Y0*dpr);
-  const tag=(txt,x,y,bg,fg)=>{ctx.font='600 '+Math.round(11.5*z)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(txt).width+12,h=18*z;x=clamp(x,X0+w/2+3,X0+size-w/2-3);y=clamp(y,Y0+h/2+3,Y0+size-h/2-3);ctx.globalAlpha=.95;ctx.fillStyle=bg;ctx.beginPath();ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=fg;ctx.fillText(txt,x,y+.5)};
-  if(inc.boma){const x=inc.boma.x*K,y=inc.boma.y*K,r=11*z;ctx.strokeStyle='#5b3a1c';ctx.lineWidth=3;ctx.setLineDash([3,2]);ctx.fillStyle='rgba(233,214,170,.8)';ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();ctx.stroke();ctx.setLineDash([]);tag('牛棚',x,y+r+12*z,'#5b3a1c','#fff6df');
+  const tag=(txt,x,y,bg,fg)=>{txt=X(txt);ctx.font='600 '+Math.round(11.5*z)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(txt).width+12,h=18*z;x=clamp(x,X0+w/2+3,X0+size-w/2-3);y=clamp(y,Y0+h/2+3,Y0+size-h/2-3);ctx.globalAlpha=.95;ctx.fillStyle=bg;ctx.beginPath();ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=fg;ctx.fillText(txt,x,y+.5)};
+  if(inc.boma){const x=inc.boma.x*K,y=inc.boma.y*K,r=11*z;ctx.strokeStyle='#5b3a1c';ctx.lineWidth=3;ctx.setLineDash([3,2]);ctx.fillStyle='rgba(233,214,170,.8)';ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();ctx.stroke();ctx.setLineDash([]);tag('\uE000牛棚\uE001Enclosure\uE002',x,y+r+12*z,'#5b3a1c','#fff6df');
     const h=inc.herd;if(!inc.done){ctx.globalAlpha=.7;dashed(h.cx*K,h.cy*K,x,y,'#5b3a1c',1.6,[2,6],now);ctx.globalAlpha=1}
     const H=inc.herder;ctx.fillStyle='#c1121f';ctx.strokeStyle='#fff6df';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(H.x*K,H.y*K,4.4*z,0,6.3);ctx.fill();ctx.stroke()}
   if(inc.areas)for(const a of inc.areas){ctx.strokeStyle=C.drive;ctx.lineWidth=1.8;ctx.setLineDash([7,6]);ctx.beginPath();ctx.arc(a.x*K,a.y*K,a.r*K,0,6.3);ctx.stroke();ctx.setLineDash([])}
   for(const s of inc.snares){if(!s.seen)continue;const x=s.x*K,y=s.y*K,r=6*z;ctx.lineWidth=2.2;if(s.st==='ok'){ctx.strokeStyle='#2f6b3a';ctx.beginPath();ctx.moveTo(x-r,y);ctx.lineTo(x-r*.2,y+r*.8);ctx.lineTo(x+r,y-r*.8);ctx.stroke()}
-    else{ctx.strokeStyle=C.conflict;ctx.fillStyle='rgba(255,246,223,.85)';ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();ctx.stroke();if(s.st==='bad'){ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r);ctx.stroke();tag(SP[s.sp].zh+'被套住',x,y-r-11*z,C.conflict,'#fff')}else if(s.w>0){ctx.strokeStyle='#2f6b3a';ctx.beginPath();ctx.arc(x,y,r+3,-1.57,-1.57+6.283*Math.min(1,s.w/2.2));ctx.stroke()}}}
+    else{ctx.strokeStyle=C.conflict;ctx.fillStyle='rgba(255,246,223,.85)';ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();ctx.stroke();if(s.st==='bad'){ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r);ctx.stroke();tag(TR(SP[s.sp].zh,SP[s.sp].en)+'\uE000被套住\uE001 caught\uE002',x,y-r-11*z,C.conflict,'#fff')}else if(s.w>0){ctx.strokeStyle='#2f6b3a';ctx.beginPath();ctx.arc(x,y,r+3,-1.57,-1.57+6.283*Math.min(1,s.w/2.2));ctx.stroke()}}}
   for(const q of teams){const x=clamp(q.x*K,X0+13*z,X0+size-13*z),y=clamp(q.y*K,Y0+13*z,Y0+size-13*z),on=q.i===selT;if(q.moving){ctx.globalAlpha=.8;dashed(x,y,q.tx*K,q.ty*K,'#174a5a',1.8,[5,4],now);ctx.beginPath();ctx.strokeStyle='#174a5a';ctx.arc(q.tx*K,q.ty*K,5,0,6.3);ctx.stroke();ctx.globalAlpha=1}
     const r=10*z;if(on){ctx.strokeStyle='#ffd166';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(x,y,r+3.5,0,6.3);ctx.stroke()}
-    ctx.fillStyle='#174a5a';ctx.strokeStyle='#fff6df';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();ctx.stroke();ctx.fillStyle='#fff6df';ctx.font='700 '+Math.round(12*z)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(['一','二','三'][q.i],x,y+.5)}}
+    ctx.fillStyle='#174a5a';ctx.strokeStyle='#fff6df';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();ctx.stroke();ctx.fillStyle='#fff6df';ctx.font='700 '+Math.round(12*z)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(X(['\uE000一\uE0011\uE002','\uE000二\uE0012\uE002','\uE000三\uE0013\uE002'][q.i]),x,y+.5)}}
 let lastF=0;
 function loop(now){if(!inc)return;const rdt=Math.min(.1,Math.max(0,(now-lastF)/1000));lastF=now;
   if(!paused&&(!inc.done||now-inc.doneAt<2600)){fadeStep(rdt);let s=rdt*rate;while(s>1e-6){const d=Math.min(.25,s);step(d);if(!inc.done)incStep(d);s-=d}}
@@ -971,7 +989,7 @@ cv.addEventListener('pointerdown',e=>{if(!inc||inc.done||paused)return;const r=c
   const q=teams.find(q=>Math.hypot(clamp(q.x,VX+13/K,VX+VW-13/K)-x,clamp(q.y,VY+13/K,VY+VW-13/K)-y)*K<17);if(q&&q.i!==selT){selT=q.i;return}
   order(selT,x,y);const nx=teams.find(t=>!t.ord);if(nx)selT=nx.i});
 addEventListener('resize',()=>{if(inc)resize()});
-return{habG,GX,initG,start(cfg){readTheme();start(cfg);if(!cfg.head){lastF=performance.now();requestAnimationFrame(loop)}},stop(){inc=null},order,
+return{lang(v){EN=v},habG,GX,initG,start(cfg){readTheme();start(cfg);if(!cfg.head){lastF=performance.now();requestAnimationFrame(loop)}},stop(){inc=null},order,
   sel(i){selT=i},get(){return inc&&{kind:inc.kind,msg:inc.msg,t:inc.t,done:inc.done,win:inc.win,T,ld:inc.ld,escort:inc.escort,left:inc.snares.filter(s=>s.st==='set').length,caught:inc.caught,cleared:inc.cleared,end:inc.end,teams:teams.map(q=>({i:q.i,name:q.name,by:q.by,esc:q.esc,moving:q.moving,wait:q.wait>0})),sel:selT,paused,rate}},
   pause(v){paused=v},rate(v){rate=v},
   head(cfg){let res=null;start(Object.assign({},cfg,{head:1,auto:cfg.auto!==false,onEnd:r=>{res=r}}));for(let i=0;i<4000&&!res;i++){step(.1);incStep(.1)}const t=inc.t;inc=null;return Object.assign(res||{win:false,txt:'?'},{t})}}
@@ -983,22 +1001,23 @@ return{habG,GX,initG,start(cfg){readTheme();start(cfg);if(!cfg.head){lastF=perfo
 'use strict';
 const $=id=>document.getElementById(id),R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),P=p=>Math.random()<p,CL=(v,a=0,b=100)=>v<a?a:v>b?b:v,usd=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
 const Z=[
- {n:'北坡草原',d:'靠近村庄，牛群常来',cov:.2,tr:1.3,sn:.8},{n:'灌丛坡地',d:'犬羚和黑斑羚多，钢丝套也多',cov:.8,tr:.8,sn:2.2},{n:'金合欢林',d:'长颈鹿和大象常来',cov:.6,tr:.7,sn:1},
- {n:'西部草场',d:'过度放牧，退化最严重',cov:.25,tr:1.3,sn:.8},{n:'河湾营地',d:'唯一的营地，有河岸林',cov:.6,tr:.7,sn:1.2},{n:'开阔草原',d:'瞪羚和猎豹的地方',cov:.15,tr:.9,sn:.5},
- {n:'南部草原',d:'迁徙季角马经过',cov:.25,tr:1,sn:.6},{n:'下游河岸林',d:'花豹和河马的家',cov:.8,tr:.6,sn:1.5},{n:'岩丘灌丛',d:'最适合狮群安家',cov:1,tr:.6,sn:1.2}];
+ {n:'\uE000北坡草原\uE001North Slopes\uE002',d:'\uE000靠近村庄，牛群常来\uE001Close to the villages; cattle often come here\uE002',cov:.2,tr:1.3,sn:.8},{n:'\uE000灌丛坡地\uE001Thicket Hills\uE002',d:'\uE000犬羚和黑斑羚多，钢丝套也多\uE001Plenty of dik-dik and impala, and plenty of snares\uE002',cov:.8,tr:.8,sn:2.2},{n:'\uE000金合欢林\uE001Acacia Woods\uE002',d:'\uE000长颈鹿和大象常来\uE001Giraffes and elephants visit often\uE002',cov:.6,tr:.7,sn:1},
+ {n:'\uE000西部草场\uE001West Pasture\uE002',d:'\uE000过度放牧，退化最严重\uE001Overgrazed, the most degraded area\uE002',cov:.25,tr:1.3,sn:.8},{n:'\uE000河湾营地\uE001River Camp\uE002',d:'\uE000唯一的营地，有河岸林\uE001The only camp, with riverine forest\uE002',cov:.6,tr:.7,sn:1.2},{n:'\uE000开阔草原\uE001Open Plains\uE002',d:'\uE000瞪羚和猎豹的地方\uE001Country for gazelles and cheetahs\uE002',cov:.15,tr:.9,sn:.5},
+ {n:'\uE000南部草原\uE001South Plains\uE002',d:'\uE000迁徙季角马经过\uE001Wildebeest pass through during the migration\uE002',cov:.25,tr:1,sn:.6},{n:'\uE000下游河岸林\uE001River Forest\uE002',d:'\uE000花豹和河马的家\uE001Home to leopards and hippos\uE002',cov:.8,tr:.6,sn:1.5},{n:'\uE000岩丘灌丛\uE001Kopje Thicket\uE002',d:'\uE000最适合狮群安家\uE001The best place for a pride to settle\uE002',cov:1,tr:.6,sn:1.2}];
 const ADJ=(a,b)=>Math.abs(a%3-b%3)+Math.abs((a/3|0)-(b/3|0))===1;
-const SEA=['短旱季','短旱季','长雨季','长雨季','长雨季','旱季开始','迁徙季','迁徙季','迁徙季','迁徙季','短雨季','短雨季'],OCC=[.25,.25,.1,.1,.1,.25,.55,.55,.55,.55,.2,.2],DAYS=[31,28,31,30,31,30,31,31,30,31,30,31],RAIN=[-4,-4,10,12,9,-3,-5,-6,-6,-4,8,7];
-const dry=m=>RAIN[m-1]<0,CAT={patrol:'巡护',graze:'放牧',tour:'旅游',comm:'社区',res:'研究',don:'捐赠'};
+const SEA=['\uE000短旱季\uE001Short dry season\uE002','\uE000短旱季\uE001Short dry season\uE002','\uE000长雨季\uE001Long rains\uE002','\uE000长雨季\uE001Long rains\uE002','\uE000长雨季\uE001Long rains\uE002','\uE000旱季开始\uE001Dry season begins\uE002','\uE000迁徙季\uE001Migration season\uE002','\uE000迁徙季\uE001Migration season\uE002','\uE000迁徙季\uE001Migration season\uE002','\uE000迁徙季\uE001Migration season\uE002','\uE000短雨季\uE001Short rains\uE002','\uE000短雨季\uE001Short rains\uE002'],OCC=[.25,.25,.1,.1,.1,.25,.55,.55,.55,.55,.2,.2],DAYS=[31,28,31,30,31,30,31,31,30,31,30,31],RAIN=[-4,-4,10,12,9,-3,-5,-6,-6,-4,8,7];
+const dry=m=>RAIN[m-1]<0,CAT={patrol:'\uE000巡护\uE001Patrol\uE002',graze:'\uE000放牧\uE001Grazing\uE002',tour:'\uE000旅游\uE001Tourism\uE002',comm:'\uE000社区\uE001Village\uE002',res:'\uE000研究\uE001Study\uE002',don:'\uE000捐赠\uE001Gifts\uE002'};
 let S,tab='patrol',open=null,picks=[],selZ=-1,auto=false;
-const NM=['第一队','第二队','第三队'],BY={truck:'巡护车',moto:'摩托车',foot:'步行'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],mo=n=>TR(n+` 月`,MON[n-1]);
+const NM=['\uE000第一队\uE001Team 1\uE002','\uE000第二队\uE001Team 2\uE002','\uE000第三队\uE001Team 3\uE002'],BY={truck:'\uE000巡护车\uE001patrol vehicle\uE002',moto:'\uE000摩托车\uE001motorbike\uE002',foot:'\uE000步行\uE001on foot\uE002'};
 
 /* ================= 规则 ================= */
 const PRIDE=[
- {id:'a',n:'裂耳',s:'F',y:11,d:'左耳有一道缺口，最年长，走在最前面'},
- {id:'b',n:'河烟',s:'F',y:6,d:'尾尖全黑，谨慎，总是最后一个露面',br:1,due:[4,5]},
- {id:'c',n:'晨露',s:'F',y:4,d:'鼻头还是粉色，最年轻，什么都想追',br:1},
- {id:'m',n:'黑岩',s:'M',y:7,d:'胸前鬃毛发黑，独自走很远的路'}];
-const CUBN=['豆子','石子','小雨','麻雀','尾巴','刺果','泥巴','铃铛','绒球','跳蚤','半月','云片'];
+ {id:'a',n:'\uE000裂耳\uE001Notch\uE002',s:'F',y:11,d:'\uE000左耳有一道缺口，最年长，走在最前面\uE001Left ear has a notch. The oldest, always walking in front\uE002'},
+ {id:'b',n:'\uE000河烟\uE001Smoke\uE002',s:'F',y:6,d:'\uE000尾尖全黑，谨慎，总是最后一个露面\uE001Black tail tip. Cautious, always the last to show herself\uE002',br:1,due:[4,5]},
+ {id:'c',n:'\uE000晨露\uE001Dew\uE002',s:'F',y:4,d:'\uE000鼻头还是粉色，最年轻，什么都想追\uE001Nose still pink. The youngest, ready to chase anything\uE002',br:1},
+ {id:'m',n:'\uE000黑岩\uE001Basalt\uE002',s:'M',y:7,d:'\uE000胸前鬃毛发黑，独自走很远的路\uE001Dark mane on his chest. Travels long distances alone\uE002'}];
+const CUBN=['\uE000豆子\uE001Bean\uE002','\uE000石子\uE001Pebble\uE002','\uE000小雨\uE001Drizzle\uE002','\uE000麻雀\uE001Sparrow\uE002','\uE000尾巴\uE001Tassel\uE002','\uE000刺果\uE001Burr\uE002','\uE000泥巴\uE001Muddy\uE002','\uE000铃铛\uE001Bell\uE002','\uE000绒球\uE001Pompom\uE002','\uE000跳蚤\uE001Flea\uE002','\uE000半月\uE001Half-moon\uE002','\uE000云片\uE001Wisp\uE002'];
 function fresh(){return{m:1,wild:30,trust:45,vis:40,cash:25000,pool:0,guests:0,don:{patrol:0,school:0},donTot:0,donLog:[],good:1,unrep:0,idle:0,
  z:Z.map((q,i)=>({in:i===3||i===4,g:[34,46,50,24,42,48,46,52,54][i],p:[22,34,36,14,28,38,36,40,46][i],c:0,sn:q.sn*2,cor:0,since:1})),
  pride:8,streak:0,maxStreak:0,rng:7,mgr:1,raise:0,truck:1,moto:1,gear:0,post:[],at:[4,3],fence:0,vict:0,unat:0,poison:0,cars:5,night:0,collar:0,survey:0,sch:{},schN:0,visit:0,local:0,
@@ -1024,25 +1043,25 @@ function catsMonth(home,why){const s=S,m=s.m,w=why.cat=[],F=fem();
   // 怀孕与产崽
   for(const l of F){if(!l.br)continue;const mine=cubs().some(c=>c.mom===l.id);
     if(l.due&&!l.dueM)l.dueM=RI(l.due[0],l.due[1]);
-    if(!l.dueM&&!l.out&&!mine&&home&&s.streak>=2&&Q>42&&P(.65)){l.dueM=m+4;w.push(l.n+'和黑岩离开狮群，单独待了几天')}
-    else if(l.dueM===m){l.dueM=0;l.due=null;l.out=m+(P(.5)?1:2);l.lit=RI(2,4);l.hq=Q;l.hin=home;s.den=s.pride;w.push(home||s.collar?l.n+'离开狮群，独自钻进了'+(s.pride>=0?Z[s.pride].n+'的':'')+'灌丛，可能要产崽了':'有一阵子没见到'+l.n+'了')}
+    if(!l.dueM&&!l.out&&!mine&&home&&s.streak>=2&&Q>42&&P(.65)){l.dueM=m+4;w.push(l.n+'\uE000和黑岩离开狮群，单独待了几天\uE001 left the pride with Basalt for a few days\uE002')}
+    else if(l.dueM===m){l.dueM=0;l.due=null;l.out=m+(P(.5)?1:2);l.lit=RI(2,4);l.hq=Q;l.hin=home;s.den=s.pride;w.push(home||s.collar?l.n+'\uE000离开狮群，独自钻进了\uE001 left the pride and slipped alone into the \uE002'+(s.pride>=0?Z[s.pride].n+'\uE000的\uE001 \uE002':'')+'\uE000灌丛，可能要产崽了\uE001thickets. She may be about to give birth\uE002':'\uE000有一阵子没见到\uE001Nobody has seen \uE002'+l.n+'\uE000了\uE001 for a while\uE002')}
     else if(l.out&&m>=l.out&&home){const pr=Math.sqrt(surv(l.hin?(l.hq+Q)/2:20));let n=0;s.born=(s.born||0)+l.lit;for(let i=0;i<l.lit;i++)if(P(pr))n++;l.out=0;s.den=-1;
-      if(!n){w.push(l.n+'回到狮群，身边没有幼崽');note(l.n+'这一窝幼崽没能活到露面',-5)}
+      if(!n){w.push(l.n+'\uE000回到狮群，身边没有幼崽\uE001 is back with the pride, with no cubs beside her\uE002');note(l.n+'\uE000这一窝幼崽没能活到露面\uE001\'s litter did not live long enough to be seen\uE002',-5)}
       else{const nm=[];for(let i=0;i<n;i++){const c={id:'k'+s.cubN,n:CUBN[s.cubN%CUBN.length],s:'C',mom:l.id,from:m,st:'ok'};s.cubN++;s.lions.push(c);nm.push(c.n)}
-        w.push(l.n+'带着 '+n+' 只幼崽走出灌丛，巡护员叫它们'+nm.join('、'));note(l.n+'带着 '+n+' 只幼崽第一次露面',8)}}}
+        w.push(l.n+'\uE000带着 \uE001 led \uE002'+n+'\uE000 只幼崽走出灌丛，巡护员叫它们\uE001 cubs out of the thicket. The rangers call them \uE002'+nm.join('\uE000、\uE001, \uE002'));note(l.n+'\uE000带着 \uE001 led \uE002'+n+'\uE000 只幼崽第一次露面\uE001 cubs into the open for the first time\uE002',8)}}}
   // 幼狮存活
   const base=1-Math.pow(surv(Q),1/6);for(const c of cubs()){if(c.from===m||m-c.from>3)continue;const mom=s.lions.find(l=>l.id===c.mom),d=base*(mom.st==='ok'?1:2);
-    if(P(d)){const t=mom.st!=='ok'?'失去母亲后，没能跟上狮群':s.pride>=0&&s.z[s.pride].p<38?'猎物太少，没能吃饱':P(.5)?'被斑鬣狗咬死':'走失后没有再回来';die(c,t);s.unseen.push(c)}}
-  if((home||s.collar)&&s.unseen.length){for(const c of s.unseen){w.push('幼狮'+c.n+'死了：'+c.why);note('幼狮'+c.n+'死了，'+c.why,-6)}s.unseen=[]}
+    if(P(d)){const t=mom.st!=='ok'?'\uE000失去母亲后，没能跟上狮群\uE001fell behind after losing its mother\uE002':s.pride>=0&&s.z[s.pride].p<38?'\uE000猎物太少，没能吃饱\uE001too little prey to eat\uE002':P(.5)?'\uE000被斑鬣狗咬死\uE001killed by spotted hyenas\uE002':'\uE000走失后没有再回来\uE001strayed and never came back\uE002';die(c,t);s.unseen.push(c)}}
+  if((home||s.collar)&&s.unseen.length){for(const c of s.unseen){w.push('\uE000幼狮\uE001Cub \uE002'+c.n+'\uE000死了：\uE001 died: \uE002'+c.why);note('\uE000幼狮\uE001Cub \uE002'+c.n+'\uE000死了，\uE001 died: \uE002'+c.why,-6)}s.unseen=[]}
   // 栖息地长期太差，狮群走远
-  const I=ins(),best=Math.max(...I.map(quality));s.bad=best<24?s.bad+1:0;if(s.bad>=3&&!s.away&&s.pride>=0){s.away=2;w.push('猎物太少，狮群越走越远')}
+  const I=ins(),best=Math.max(...I.map(quality));s.bad=best<24?s.bad+1:0;if(s.bad>=3&&!s.away&&s.pride>=0){s.away=2;w.push('\uE000猎物太少，狮群越走越远\uE001With so little prey, the pride drifted far away\uE002')}
   // 花豹：河岸林；猎豹：开阔草原
   const step=(c,zs,score,on,name,tr,sight)=>{const b=I.filter(i=>zs.includes(i)).map(i=>[i,score(i)]).sort((a,b)=>b[1]-a[1])[0],v=b?b[1]:-99;c.v=v;
-    if(v>=on){c.k++;c.z=b[0];if(c.st===0&&c.k>=(tr?3:2)){if(tr){c.st=1;c.tr=c.tr||m;w.push('巡护员在'+Z[c.z].n+tr)}else seen()}else if(c.st===1&&c.k>=4)seen()}
-    else if(v<on-7){if(c.st===2)w.push(name+'这个月没有出现');if(c.st===1)w.push(name+'的脚印不见了');c.st=0;c.k=0}
-    function seen(){c.st=2;w.push(c.first?name+'又回到了'+Z[c.z].n:sight.replace('#',Z[c.z].n));if(!c.first){c.first=m;note(name+'第一次出现在'+Z[c.z].n,8)}}};
-  step(s.leo,[4,7],i=>{const q=s.z[i];return q.p*.8+Z[i].cov*22-q.sn*5-q.c*.25-crowdK()*.6},48,'花豹','发现了花豹的脚印，它应该是夜里来的','清晨，巡护员在#的大树上看到了花豹');
-  step(s.che,[5,6],i=>{const q=s.z[i];return q.p+(q.g>18&&q.g<70?10:0)-q.c*.3-q.sn-crowdK()-(s.pride===i?18:0)},32,'猎豹','','大白天，一只猎豹蹲在#的白蚁丘上张望');
+    if(v>=on){c.k++;c.z=b[0];if(c.st===0&&c.k>=(tr?3:2)){if(tr){c.st=1;c.tr=c.tr||m;w.push('\uE000巡护员在\uE001In \uE002'+Z[c.z].n+tr)}else seen()}else if(c.st===1&&c.k>=4)seen()}
+    else if(v<on-7){if(c.st===2)w.push(name+'\uE000这个月没有出现\uE001 was not seen this month\uE002');if(c.st===1)w.push(name+'\uE000的脚印不见了\uE001\'s tracks have disappeared\uE002');c.st=0;c.k=0}
+    function seen(){c.st=2;w.push(c.first?name+'\uE000又回到了\uE001 is back in \uE002'+Z[c.z].n:sight.split('#').join(Z[c.z].n));if(!c.first){c.first=m;note(name+'\uE000第一次出现在\uE001 was seen for the first time in \uE002'+Z[c.z].n,8)}}};
+  step(s.leo,[4,7],i=>{const q=s.z[i];return q.p*.8+Z[i].cov*22-q.sn*5-q.c*.25-crowdK()*.6},48,'\uE000花豹\uE001Leopard\uE002','\uE000发现了花豹的脚印，它应该是夜里来的\uE001, rangers found leopard tracks. It must come at night\uE002','\uE000清晨，巡护员在#的大树上看到了花豹\uE001At dawn, rangers saw a leopard in a big tree in #\uE002');
+  step(s.che,[5,6],i=>{const q=s.z[i];return q.p+(q.g>18&&q.g<70?10:0)-q.c*.3-q.sn-crowdK()-(s.pride===i?18:0)},32,'\uE000猎豹\uE001Cheetah\uE002','','\uE000大白天，一只猎豹蹲在#的白蚁丘上张望\uE001In broad daylight, a cheetah sat on a termite mound in #, scanning the plain\uE002');
   return home}
 function note(t,w){S.log.push({m:S.m,t,w})}
 function advance(){const s=S,m=s.m,b={wild:s.wild,trust:s.trust,vis:s.vis,cash:s.cash},why={wild:[],trust:[],vis:[],cash:[]};
@@ -1057,27 +1076,27 @@ function advance(){const s=S,m=s.m,b={wild:s.wild,trust:s.trust,vis:s.vis,cash:s
   let r=Math.random()*tot,np=0;for(;np<8&&(r-=W[np])>0;np++);const was=s.pride;s.pride=np;
   if(s.away>0){s.away--;s.pride=-1}if(!fem().length)s.pride=-1;
   const home=s.pride>=0&&s.z[s.pride].in;s.streak=home?s.streak+1:0;s.maxStreak=Math.max(s.maxStreak,s.streak);
-  if(s.streak===3){note('狮群连续三个月留在保护区，算是定居下来了',9)}
+  if(s.streak===3){note('\uE000狮群连续三个月留在保护区，算是定居下来了\uE001The pride stayed for three months in a row. It has settled here\uE002',9)}
   catsMonth(home,why);const nc=home?cubs().length:0,big=(s.leo.st===2?1:0)+(s.che.st===2?1:0);
   const gA=I.reduce((a,i)=>a+s.z[i].g,0)/I.length,pA=I.reduce((a,i)=>a+s.z[i].p,0)/I.length,snA=I.reduce((a,i)=>a+s.z[i].sn,0)/I.length;
   const wt=gA*.26+pA*.58+(home?12+Math.min(3,s.streak)*2+Math.min(3,nc):0)+big*1.2-snA*1.5;s.wild=CL(s.wild+(wt-s.wild)*.38);
-  why.wild.push(home?'狮群这个月留在'+Z[s.pride].n:s.pride<0?'狮群不见踪影':'狮群在保护区外的'+Z[s.pride].n);if(RAIN[m-1]>0)why.wild.push('雨水让草长了起来');else if(gA<35)why.wild.push('草场太薄，猎物往外走');if(snA>4)why.wild.push('钢丝套还不少');
+  why.wild.push(home?'\uE000狮群这个月留在\uE001This month the pride stayed in \uE002'+Z[s.pride].n:s.pride<0?'\uE000狮群不见踪影\uE001No sign of the pride\uE002':'\uE000狮群在保护区外的\uE001The pride is outside the conservancy, in \uE002'+Z[s.pride].n);if(RAIN[m-1]>0)why.wild.push('\uE000雨水让草长了起来\uE001Rain brought the grass back\uE002');else if(gA<35)why.wild.push('\uE000草场太薄，猎物往外走\uE001The grass is too thin and prey is moving out\uE002');if(snA>4)why.wild.push('\uE000钢丝套还不少\uE001There are still many snares\uE002');
   // 游客
   let occ=CL(OCC[m-1]*(.7+.62*s.vis/100)*(s.discount?1.5:1)+s.occB,0,.95);if(s.close)occ*=.5;const nights=20*DAYS[m-1]*occ;s.guests+=nights;const tick=nights*(s.discount?80:100);s.pool+=tick/2;
   const crowd=OCC[m-1]>.4?1:.4,vt=s.wild*.62+(home?9:0)+(nc?2:0)+big*1.2+17+(s.cars===3?6:s.cars===5?0:-16)*crowd+(s.night?5:0)+(s.visit?4:0);s.vis=CL(s.vis+(vt-s.vis)*.34);
-  why.vis.push(home?'客人看到了狮子':'客人没怎么见到狮子');if(s.cars===9)why.vis.push('车辆扎堆，有人抱怨');if(s.cars===3&&crowd===1)why.vis.push('目击点不拥挤');if(s.night){s.wild=CL(s.wild-1.2)}
-  const inc=tick/2+(s.night?nights*8:0),out=wages()+veh()+3600;s.cash+=inc-out;why.cash.push('入住率 '+Math.round(occ*100)+'%，门票的一半是 '+usd(inc));why.cash.push('工资、车辆和日常开支 '+usd(out));
+  why.vis.push(home?'\uE000客人看到了狮子\uE001Visitors saw lions\uE002':'\uE000客人没怎么见到狮子\uE001Visitors hardly saw any lions\uE002');if(s.cars===9)why.vis.push('\uE000车辆扎堆，有人抱怨\uE001Vehicles crowded together and people complained\uE002');if(s.cars===3&&crowd===1)why.vis.push('\uE000目击点不拥挤\uE001Sightings were not crowded\uE002');if(s.night){s.wild=CL(s.wild-1.2)}
+  const inc=tick/2+(s.night?nights*8:0),out=wages()+veh()+3600;s.cash+=inc-out;why.cash.push('\uE000入住率 \uE001Occupancy \uE002'+Math.round(occ*100)+'\uE000%，门票的一半是 \uE001%; half of the ticket income is \uE002'+usd(inc));why.cash.push('\uE000工资、车辆和日常开支 \uE001Wages, vehicles and daily costs \uE002'+usd(out));
   // 捐赠
   const lam=nights/60*(.3+s.vis/90)*s.good*(s.visit?1.3:1)*(home?1.25:1);let n=0;for(let L=Math.exp(-lam),p=Math.random();p>L;p*=Math.random())n++;s.newDon=[];
   for(let i=0;i<n;i++){const a=RI(5,16)*50,k=P(.5)?'patrol':'school';s.don[k]+=a;s.donTot+=a;s.newDon.push([k,a])}
   if(s.unrep){s.unrep++;if(s.unrep>3){s.good=CL(s.good-.15,.4,1.5)}}
   if(s.don.patrol+s.don.school>3000)s.idle++;else s.idle=0;if(s.idle>3)s.good=CL(s.good-.08,.4,1.5);
   // 社区
-  let tr=-1.5+s.schN*.5+(s.local?.5:0)-push*.9;if(dry(m)&&cor){const q=I.reduce((a,i)=>a+s.z[i].cor,0);tr+=q>=2?3.4:2;why.trust.push('旱季有草可放，牧民松了口气')}else if(dry(m)){tr-=1.6;why.trust.push('旱季没有开放草场，牧民有怨言')}
-  if(push)why.trust.push('巡护队把越界的牛群赶了出去');if(s.vict){tr-=3.2*s.vict;s.unat++;s.poison+=.08*s.vict;why.trust.push('还有 '+s.vict+' 户受损牧民等着安排')}else{s.unat=0;s.poison=Math.max(0,s.poison-.05)}
-  if(s.schN)why.trust.push('学校的改善，家家都看得见');s.trust=CL(s.trust+soft(s.trust,tr));
-  if(s.poison>.15&&P(s.poison*.55)){s.poison=0;s.wild=CL(s.wild-15);s.vis=CL(s.vis-7);s.away=2;s.pride=-1;s.streak=0;const v=ad(),d=v[RI(0,v.length-1)],ks=cubs().filter(()=>P(.3));if(d)die(d,'吃了下毒的牛肉');ks.forEach(c=>die(c,'吃了下毒的牛肉'));
-    why.wild.push('有人在牛尸上下毒，'+[d,...ks].filter(Boolean).map(l=>l.n).join('、')+(d?'和几只秃鹫死亡':'几只秃鹫死亡'));note('没有得到帮助的牧民下了毒'+(d?'，'+d.n+'死了':''),-10)}
+  let tr=-1.5+s.schN*.5+(s.local?.5:0)-push*.9;if(dry(m)&&cor){const q=I.reduce((a,i)=>a+s.z[i].cor,0);tr+=q>=2?3.4:2;why.trust.push('\uE000旱季有草可放，牧民松了口气\uE001Herders were relieved to have dry-season grazing\uE002')}else if(dry(m)){tr-=1.6;why.trust.push('\uE000旱季没有开放草场，牧民有怨言\uE001No grazing was opened in the dry season and herders are unhappy\uE002')}
+  if(push)why.trust.push('\uE000巡护队把越界的牛群赶了出去\uE001Patrols drove trespassing cattle out\uE002');if(s.vict){tr-=3.2*s.vict;s.unat++;s.poison+=.08*s.vict;why.trust.push('\uE000还有 \uE001\uE002'+s.vict+'\uE000 户受损牧民等着安排\uE001 herder households still waiting for help\uE002')}else{s.unat=0;s.poison=Math.max(0,s.poison-.05)}
+  if(s.schN)why.trust.push('\uE000学校的改善，家家都看得见\uE001Every family can see the school improving\uE002');s.trust=CL(s.trust+soft(s.trust,tr));
+  if(s.poison>.15&&P(s.poison*.55)){s.poison=0;s.wild=CL(s.wild-15);s.vis=CL(s.vis-7);s.away=2;s.pride=-1;s.streak=0;const v=ad(),d=v[RI(0,v.length-1)],ks=cubs().filter(()=>P(.3));if(d)die(d,'\uE000吃了下毒的牛肉\uE001ate poisoned beef\uE002');ks.forEach(c=>die(c,'\uE000吃了下毒的牛肉\uE001ate poisoned beef\uE002'));
+    why.wild.push('\uE000有人在牛尸上下毒，\uE001Someone poisoned a cow carcass: \uE002'+[d,...ks].filter(Boolean).map(l=>l.n).join('\uE000、\uE001, \uE002')+(d?'\uE000和几只秃鹫死亡\uE001 and several vultures died\uE002':'\uE000几只秃鹫死亡\uE001several vultures died\uE002'));note('\uE000没有得到帮助的牧民下了毒\uE001A herder who got no help laid poison\uE002'+(d?'\uE000，\uE001, \uE002'+d.n+'\uE000死了\uE001 died\uE002':''),-10)}
   s.close=0;s.occB=0;s.discount=0;s.z.forEach(q=>q.cor=0);
   s.d={wild:s.wild-b.wild,trust:s.trust-b.trust,vis:s.vis-b.vis,cash:s.cash-b.cash};s.why=why;
 }
@@ -1090,117 +1109,117 @@ function incNow(){const s=S,I=ins();if(s.m<2)return null;const gap=s.m-s.lastInc
 function incCfg(q){const n=nTeam(),g=S.z[q.z];return{kind:q.k,ox:(q.z%3)*3000,oy:(q.z/3|0)*3000,prey:g.p,rain:RAIN[S.m-1]>0,mig:S.m>=7&&S.m<=10,gear:S.gear,raise:S.raise,collar:S.collar,lions:Math.max(1,fem().filter(l=>!l.out).length),snares:g.sn>5?6:5,herd:RI(11,16),
   teams:Array.from({length:n},(_,i)=>({name:NM[i],by:teamBy(i),near:S.at[i]===q.z||S.post.includes(q.z),mgr:i===0}))}}
 function incDone(q,r){const s=S;s.incs.push({k:q.k,win:r.win});let t;
-  if(q.k==='cattle'){if(r.win){hit('trust',5);hit('wild',1);t='牧民看见巡护队第一时间赶到。社区信任上升。';note('在'+Z[q.z].n+'把牛群从狮子面前带开',6)}
-    else if(s.fence>=2&&P(.5)){hit('trust',-2);t='损失了一头牛。好在牛棚的围栏修好了，其余的牛都平安。';note('狮子捕到一头牛，围栏保住了其余的',-3)}
-    else{hit('trust',-6);s.vict++;s.poison+=.06;t='一户牧民失去了一头牛。保护区不付赔偿金，但可以优先给他家安排工作，或优先修防狮围栏。拖得越久，怨气越大。';note('狮子捕到牛，一户牧民受损',-7)}}
-  else{s.z[q.z].sn*=r.win?.1:.5;if(r.win){hit('wild',4);hit('trust',1);t='这片灌丛暂时安全了，接下来两个月钢丝套会少很多。';note('在'+Z[q.z].n+'清除了 '+r.cleared+' 个钢丝套',5)}else{hit('wild',-3-2*r.caught);t=r.left?'还有钢丝套留在灌丛里，动物不敢靠近。':'钢丝套清掉了，但有 '+r.caught+' 只动物没能等到巡护队。';note(Z[q.z].n+'有动物被钢丝套伤到',-5)}}
+  if(q.k==='cattle'){if(r.win){hit('trust',5);hit('wild',1);t='\uE000牧民看见巡护队第一时间赶到。社区信任上升。\uE001The herders saw the patrol arrive without delay. Community trust rises.\uE002';note('\uE000在\uE001In \uE002'+Z[q.z].n+'\uE000把牛群从狮子面前带开\uE001, led the cattle away from lions\uE002',6)}
+    else if(s.fence>=2&&P(.5)){hit('trust',-2);t='\uE000损失了一头牛。好在牛棚的围栏修好了，其余的牛都平安。\uE001One cow was lost. Luckily the enclosure had been fenced, and the rest of the herd is safe.\uE002';note('\uE000狮子捕到一头牛，围栏保住了其余的\uE001Lions took one cow; the fence saved the rest\uE002',-3)}
+    else{hit('trust',-6);s.vict++;s.poison+=.06;t='\uE000一户牧民失去了一头牛。保护区不付赔偿金，但可以优先给他家安排工作，或优先修防狮围栏。拖得越久，怨气越大。\uE001A herder has lost a cow. The conservancy does not pay compensation, but it can offer the family a job first, or build them a lion-proof fence first. The longer they wait, the deeper the resentment.\uE002';note('\uE000狮子捕到牛，一户牧民受损\uE001Lions took a cow from a herder\uE002',-7)}}
+  else{s.z[q.z].sn*=r.win?.1:.5;if(r.win){hit('wild',4);hit('trust',1);t='\uE000这片灌丛暂时安全了，接下来两个月钢丝套会少很多。\uE001This thicket is safe for now. There will be far fewer snares for the next two months.\uE002';note('\uE000在\uE001In \uE002'+Z[q.z].n+'\uE000清除了 \uE001, cleared \uE002'+r.cleared+'\uE000 个钢丝套\uE001 snares\uE002',5)}else{hit('wild',-3-2*r.caught);t=r.left?'\uE000还有钢丝套留在灌丛里，动物不敢靠近。\uE001Snares are still hidden in the thicket, and animals stay away.\uE002':'\uE000钢丝套清掉了，但有 \uE001The snares are gone, but \uE002'+r.caught+'\uE000 只动物没能等到巡护队。\uE001 animals did not last until the patrol came.\uE002';note(Z[q.z].n+'\uE000有动物被钢丝套伤到\uE001: animals hurt by snares\uE002',-5)}}
   return t}
 
 /* ================= 每月决定 ================= */
 const zoneOpts=()=>ins().map(i=>[i,Z[i].n]);
 const DEC=[
- {id:'move',c:'patrol',n:'调一支巡护队',d:'驻守的片区钢丝套和越界牛群会减少，出事也赶得快。',team:1,zone:1,f:p=>{S.at[p.t]=p.z}},
- {id:'hire',c:'patrol',n:'雇 4 名巡护员，组成新的一队',cost:0,mon:()=>4*(150+30*S.raise),d:'从周边村庄招人，社区也会高兴。',ok:()=>nTeam()<3,f:()=>{S.rng+=4;S.at.push(ins()[0]);hit('trust',3)}},
- {id:'mgr',c:'patrol',n:'再雇 1 名管理员',mon:()=>300+60*S.raise,d:'每支队伍的巡护效果更好。',ok:()=>S.mgr<2,f:()=>{S.mgr++}},
- {id:'raise',c:'patrol',n:'给全队加薪',mon:()=>S.rng*30+S.mgr*60,d:'巡护员每月加 $30，管理员加 $60。士气高，找钢丝套更快。',ok:()=>S.raise<2,f:()=>{S.raise++;hit('trust',1.5)}},
- {id:'moto',c:'patrol',n:'买一辆摩托车',cost:2000,mon:()=>100,d:'赶到现场快，进得了窄路。',ok:()=>S.moto<3,f:()=>{S.moto++}},
- {id:'truck',c:'patrol',n:'买一辆巡护车',cost:30000,mon:()=>600,d:'最快，能载整队。雨季路滑会慢下来。',ok:()=>S.truck<3,f:()=>{S.truck++}},
- {id:'gear',c:'patrol',n:'买一套巡护设备',cost:3000,d:'对讲机、GPS、望远镜和夜视设备。夜里看得更远。',ok:()=>!S.gear,f:()=>{S.gear=1}},
- {id:'post',c:'patrol',n:'改善一处巡逻站',cost:8000,zone:1,d:'装上水、太阳能和床铺。那个片区一直有人值守。',ok:()=>ins().some(i=>!S.post.includes(i)),zf:i=>!S.post.includes(i),f:p=>{S.post.push(p.z)}},
- {id:'cor1',c:'graze',n:'开放放牧走廊两周',zone:1,d:'让牛群进入一片草场，两周后撤出。',ok:()=>!has('cor2'),f:p=>{S.z[p.z].cor=1}},
- {id:'cor2',c:'graze',n:'开放放牧走廊一个月',zone:1,d:'牧民最欢迎，那片草场也消耗得最多。',ok:()=>!has('cor1'),f:p=>{S.z[p.z].cor=2}},
- {id:'car3',c:'tour',n:'每个目击点最多 3 辆车',d:'其余车辆在远处等候。',ok:()=>S.cars!==3&&!has('car5')&&!has('car9'),f:()=>{S.cars=3;hit('vis',1)}},
- {id:'car5',c:'tour',n:'每个目击点最多 5 辆车',d:'比较折中的规则。',ok:()=>S.cars!==5&&!has('car3')&&!has('car9'),f:()=>{S.cars=5}},
- {id:'car9',c:'tour',n:'不限制车辆',d:'酒店经理一直想要这个，答应先付一笔 $4,000 的合作费。',ok:()=>S.cars!==9&&!has('car3')&&!has('car5'),f:()=>{S.cars=9;S.cash+=4000}},
- {id:'n1',c:'tour',n:'开放夜间游猎',d:'每位客人多付一点费用，由巡护员带队。',ok:()=>!S.night,f:()=>{S.night=1}},
- {id:'n0',c:'tour',n:'停止夜间游猎',d:'把夜晚还给动物。',ok:()=>S.night,f:()=>{S.night=0}},
- {id:'visit',c:'tour',n:'请酒店安排客人参观学校',d:'客人能见到孩子和老师，更了解这里。',ok:()=>!S.visit,f:()=>{S.visit=1;hit('trust',1)}},
- {id:'local',c:'tour',n:'请酒店优先雇用当地人',d:'厨师、客房和向导都从周边村庄招。',ok:()=>!S.local,f:()=>{S.local=1;hit('trust',4);hit('vis',-1)}},
- {id:'job',c:'comm',n:'给受损牧民安排工作',mon:()=>150+30*S.raise,d:()=>S.vict?'有 '+S.vict+' 户在等。家里有人在保护区上班，就有了稳定收入。':'现在没有受损的牧民。',ok:()=>S.vict>0,f:()=>{S.vict--;S.rng++;hit('trust',6)}},
- {id:'fence',c:'comm',n:'修一处防狮围栏',cost:1000,d:()=>S.vict?'优先给受损的那户修。以后夜里牛群更安全。':'给最靠近狮群的一户先修。',ok:()=>S.fence<6,f:()=>{S.fence++;if(S.vict){S.vict--;hit('trust',5)}else hit('trust',2.5)}},
- {id:'sch',c:'comm',n:'发一批奖学金',cost:2000,d:'帮四个孩子读完这一学年。',ok:()=>!S.used.sch,f:()=>{S.used.sch=1;hit('trust',4)}},
- {id:'collar',c:'res',n:'给一只母狮戴项圈',cost:3000,d:'每个月都知道狮群在哪，狮子靠近牛群时更早收到消息。',ok:()=>!S.collar,f:()=>{S.collar=1}},
- {id:'survey',c:'res',n:'请研究者做一次调查',cost:1500,d:'查清各片区的钢丝套数量和社区里的怨气。',f:()=>{S.survey=S.m+1}}];
+ {id:'move',c:'patrol',n:'\uE000调一支巡护队\uE001Move a patrol team\uE002',d:'\uE000驻守的片区钢丝套和越界牛群会减少，出事也赶得快。\uE001Fewer snares and trespassing cattle where they are based, and a faster response to incidents.\uE002',team:1,zone:1,f:p=>{S.at[p.t]=p.z}},
+ {id:'hire',c:'patrol',n:'\uE000雇 4 名巡护员，组成新的一队\uE001Hire 4 rangers to form a new team\uE002',cost:0,mon:()=>4*(150+30*S.raise),d:'\uE000从周边村庄招人，社区也会高兴。\uE001Recruit from nearby villages, which the community will welcome.\uE002',ok:()=>nTeam()<3,f:()=>{S.rng+=4;S.at.push(ins()[0]);hit('trust',3)}},
+ {id:'mgr',c:'patrol',n:'\uE000再雇 1 名管理员\uE001Hire 1 more warden\uE002',mon:()=>300+60*S.raise,d:'\uE000每支队伍的巡护效果更好。\uE001Every team patrols more effectively.\uE002',ok:()=>S.mgr<2,f:()=>{S.mgr++}},
+ {id:'raise',c:'patrol',n:'\uE000给全队加薪\uE001Raise everyone\'s pay\uE002',mon:()=>S.rng*30+S.mgr*60,d:'\uE000巡护员每月加 $30，管理员加 $60。士气高，找钢丝套更快。\uE001$30 more a month for rangers, $60 for wardens. Better morale, and snares are found faster.\uE002',ok:()=>S.raise<2,f:()=>{S.raise++;hit('trust',1.5)}},
+ {id:'moto',c:'patrol',n:'\uE000买一辆摩托车\uE001Buy a motorbike\uE002',cost:2000,mon:()=>100,d:'\uE000赶到现场快，进得了窄路。\uE001Quick to the scene and fits narrow tracks.\uE002',ok:()=>S.moto<3,f:()=>{S.moto++}},
+ {id:'truck',c:'patrol',n:'\uE000买一辆巡护车\uE001Buy a patrol vehicle\uE002',cost:30000,mon:()=>600,d:'\uE000最快，能载整队。雨季路滑会慢下来。\uE001The fastest, and carries a full team. Slower on wet roads in the rains.\uE002',ok:()=>S.truck<3,f:()=>{S.truck++}},
+ {id:'gear',c:'patrol',n:'\uE000买一套巡护设备\uE001Buy a set of patrol gear\uE002',cost:3000,d:'\uE000对讲机、GPS、望远镜和夜视设备。夜里看得更远。\uE001Radios, GPS, binoculars and night vision. Teams see farther in the dark.\uE002',ok:()=>!S.gear,f:()=>{S.gear=1}},
+ {id:'post',c:'patrol',n:'\uE000改善一处巡逻站\uE001Improve a ranger post\uE002',cost:8000,zone:1,d:'\uE000装上水、太阳能和床铺。那个片区一直有人值守。\uE001Add water, solar power and bunks, so that someone is always on duty there.\uE002',ok:()=>ins().some(i=>!S.post.includes(i)),zf:i=>!S.post.includes(i),f:p=>{S.post.push(p.z)}},
+ {id:'cor1',c:'graze',n:'\uE000开放放牧走廊两周\uE001Open a grazing corridor for two weeks\uE002',zone:1,d:'\uE000让牛群进入一片草场，两周后撤出。\uE001Let herds into one pasture, then move out after two weeks.\uE002',ok:()=>!has('cor2'),f:p=>{S.z[p.z].cor=1}},
+ {id:'cor2',c:'graze',n:'\uE000开放放牧走廊一个月\uE001Open a grazing corridor for a month\uE002',zone:1,d:'\uE000牧民最欢迎，那片草场也消耗得最多。\uE001Herders like this most. It also uses up the most grass.\uE002',ok:()=>!has('cor1'),f:p=>{S.z[p.z].cor=2}},
+ {id:'car3',c:'tour',n:'\uE000每个目击点最多 3 辆车\uE001Allow 3 vehicles per sighting\uE002',d:'\uE000其余车辆在远处等候。\uE001The others wait at a distance.\uE002',ok:()=>S.cars!==3&&!has('car5')&&!has('car9'),f:()=>{S.cars=3;hit('vis',1)}},
+ {id:'car5',c:'tour',n:'\uE000每个目击点最多 5 辆车\uE001Allow 5 vehicles per sighting\uE002',d:'\uE000比较折中的规则。\uE001A middle course.\uE002',ok:()=>S.cars!==5&&!has('car3')&&!has('car9'),f:()=>{S.cars=5}},
+ {id:'car9',c:'tour',n:'\uE000不限制车辆\uE001No limit on vehicles\uE002',d:'\uE000酒店经理一直想要这个，答应先付一笔 $4,000 的合作费。\uE001The lodge manager has always wanted this, and promises $4,000 up front as a partnership fee.\uE002',ok:()=>S.cars!==9&&!has('car3')&&!has('car5'),f:()=>{S.cars=9;S.cash+=4000}},
+ {id:'n1',c:'tour',n:'\uE000开放夜间游猎\uE001Start night game drives\uE002',d:'\uE000每位客人多付一点费用，由巡护员带队。\uE001Each guest pays a little more, and rangers lead the drives.\uE002',ok:()=>!S.night,f:()=>{S.night=1}},
+ {id:'n0',c:'tour',n:'\uE000停止夜间游猎\uE001Stop night game drives\uE002',d:'\uE000把夜晚还给动物。\uE001Give the night back to the animals.\uE002',ok:()=>S.night,f:()=>{S.night=0}},
+ {id:'visit',c:'tour',n:'\uE000请酒店安排客人参观学校\uE001Ask the lodge to take guests to the school\uE002',d:'\uE000客人能见到孩子和老师，更了解这里。\uE001Guests meet the children and teachers, and understand this place better.\uE002',ok:()=>!S.visit,f:()=>{S.visit=1;hit('trust',1)}},
+ {id:'local',c:'tour',n:'\uE000请酒店优先雇用当地人\uE001Ask the lodge to hire locally first\uE002',d:'\uE000厨师、客房和向导都从周边村庄招。\uE001Cooks, room staff and guides all come from nearby villages.\uE002',ok:()=>!S.local,f:()=>{S.local=1;hit('trust',4);hit('vis',-1)}},
+ {id:'job',c:'comm',n:'\uE000给受损牧民安排工作\uE001Give a job to a herder who lost cattle\uE002',mon:()=>150+30*S.raise,d:()=>S.vict?'\uE000有 \uE001\uE002'+S.vict+'\uE000 户在等。家里有人在保护区上班，就有了稳定收入。\uE001 households waiting. With a family member working here, they have a steady income.\uE002':'\uE000现在没有受损的牧民。\uE001No herders are waiting for help at the moment.\uE002',ok:()=>S.vict>0,f:()=>{S.vict--;S.rng++;hit('trust',6)}},
+ {id:'fence',c:'comm',n:'\uE000修一处防狮围栏\uE001Build a lion-proof fence\uE002',cost:1000,d:()=>S.vict?'\uE000优先给受损的那户修。以后夜里牛群更安全。\uE001A household that lost cattle comes first. Their herd will be safer at night.\uE002':'\uE000给最靠近狮群的一户先修。\uE001Start with the household closest to the pride.\uE002',ok:()=>S.fence<6,f:()=>{S.fence++;if(S.vict){S.vict--;hit('trust',5)}else hit('trust',2.5)}},
+ {id:'sch',c:'comm',n:'\uE000发一批奖学金\uE001Award scholarships\uE002',cost:2000,d:'\uE000帮四个孩子读完这一学年。\uE001Help four children finish this school year.\uE002',ok:()=>!S.used.sch,f:()=>{S.used.sch=1;hit('trust',4)}},
+ {id:'collar',c:'res',n:'\uE000给一只母狮戴项圈\uE001Put a collar on a lioness\uE002',cost:3000,d:'\uE000每个月都知道狮群在哪，狮子靠近牛群时更早收到消息。\uE001You will know where the pride is every month, and get earlier warning when lions approach cattle.\uE002',ok:()=>!S.collar,f:()=>{S.collar=1}},
+ {id:'survey',c:'res',n:'\uE000请研究者做一次调查\uE001Ask researchers for a survey\uE002',cost:1500,d:'\uE000查清各片区的钢丝套数量和社区里的怨气。\uE001Find out how many snares each area has, and how much resentment there is in the community.\uE002',f:()=>{S.survey=S.m+1}}];
 const has=id=>picks.some(p=>p.id===id),dec=id=>DEC.find(d=>d.id===id),pickCost=()=>picks.reduce((a,p)=>a+(dec(p.id).cost||0),0);
-const SCH=[['desk','课桌和书本',1500,2],['tank','水窖和太阳能灯',4000,4],['lunch','一学期午餐',3000,3],['room','修一间新教室',12000,7]];
+const SCH=[['desk','\uE000课桌和书本\uE001Desks and books\uE002',1500,2],['tank','\uE000水窖和太阳能灯\uE001Water tank and solar lights\uE002',4000,4],['lunch','\uE000一学期午餐\uE001School lunches for one term\uE002',3000,3],['room','\uE000修一间新教室\uE001Build a new classroom\uE002',12000,7]];
 
 /* ================= 事件卡 ================= */
 const CARDS=[
- {id:1,m:[1],t:'第一次土地主大会',x:'签约后的第一次大会，三十多户坐在金合欢树下。一位长老站起来问：“钱什么时候到？”',o:[
-  ['请酒店当场付清第一季租金',0,()=>{hit('trust',5);hit('vis',-2);return'酒店经理有些为难，但还是付了。大家数着钱，气氛轻松了许多。'}],
-  ['逐户讲清年底分红怎么算',0,()=>{hit('trust',3);return'你讲了一整个下午：客人每付 100 美元门票，就有 50 美元年底按土地面积分。有人点头，有人还在算。'}],
-  ['请大家先看第一年成果',0,()=>{hit('trust',-3);return'长老没有说话，慢慢坐了下去。'}]]},
- {id:2,m:[1,2],t:'到河边喝水',x:'天旱，水塘见底。几户牧民来问，能不能让牛群穿过保护区，到河边喝水。',o:[
-  ['划一条固定的饮水通道',0,()=>{hit('trust',4);S.z[4].g-=3;return'牛群每天沿着同一条路来回，踩出一条土路，别处的草保住了。'}],
-  ['只准清晨进入',0,()=>{hit('trust',2);return'牧民要起得更早，不过大家都守约。'}],
-  ['不同意',0,()=>{hit('trust',-5);S.z[4].sn+=.5;return'牧民赶着牛走了远路。夜里，还是有牛群悄悄进来。'}]]},
- {id:3,m:[3,4,5],t:'路断了',x:'一夜大雨冲垮了通往营地的土路，补给车陷在泥里。',o:[
-  ['马上请工程队修路',3500,()=>{hit('vis',2);return'三天后路通了，花费不小。'}],
-  ['关闭营地两周',0,()=>{S.close=1;hit('vis',-2);return'客人改了行程。河岸安静了两个星期，草长得很快。'}],
-  ['请村民一起修，付工钱',2000,()=>{hit('trust',4);return'四十多个人来了，边干活边唱歌。路修得不算平，但很结实。'}]]},
- {id:4,m:[3,4,5],t:'冷清的雨季',x:'营地只住了两位客人。酒店经理想把门票打八折，吸引人来。',o:[
-  ['同意打折',0,()=>{S.discount=1;return'这个月门票降到 80 美元，来了一些新客人。'}],
-  ['改接研究和学生团队',0,()=>{S.occB=.06;hit('vis',2);hit('wild',1);return'一群学生住了进来，白天跟着巡护员数动物，晚上写报告。'}],
-  ['维持原价',0,()=>'营地继续冷清着，员工趁机修了帐篷。']]},
- {id:5,m:[2,3,4,5,6,7,8,9,10,11],t:'牛棚里的狮子',x:'凌晨三点，一只狮子跳进牛棚，咬死了两头牛。天亮时，主人坐在棚子边上，一句话也不说。',if:()=>S.fence<3,o:[
-  ['马上安排他家一人来保护区工作',0,()=>{S.rng++;hit('trust',4);return'他的儿子第二天就穿上了巡护服。每月 '+usd(150+30*S.raise)+'，比两头牛更长久。'}],
-  ['优先给他家修防狮围栏',1000,()=>{S.fence++;hit('trust',3);return'围栏五天修好。那天晚上，他第一次睡到了天亮。'}],
-  ['先登记，等下个月有预算再办',0,()=>{S.vict++;hit('trust',-3);return'你把他的名字写进本子。他看了看本子，又看了看你。'}]]},
- {id:6,m:[4,5,6,7,8,9,10,11],t:'有人买了农药',x:'一名巡护员悄悄告诉你，镇上有人买了一瓶剧毒农药，而他家并不种地。',if:()=>S.poison>.05||S.trust<50,o:[
-  ['连夜走访村里的长老',0,()=>{S.poison=0;hit('trust',3);return'长老听完，披上毯子出了门。第二天早上，那瓶农药放在了你的桌上。'}],
-  ['派队搜查附近片区',800,()=>{S.poison*=.5;hit('trust',-3);return'没有找到农药，但挨家挨户的搜查让人不快。'}],
-  ['报告野生动物管理部门',0,()=>{S.poison*=.4;hit('trust',-1);return'他们派人来做了登记，也讲了投毒的后果。'}]]},
- {id:7,m:[3,4,5,6,7,8,9,10,11],t:'外来的雄狮',x:'一只没见过的雄狮走进保护区，正和本地雄狮隔着一条干河沟对吼。这是狮子之间的事，你能管的只有人。',if:()=>S.pride>=0,o:[
-  ['让游猎车退到 300 米外',0,()=>{hit('wild',2);hit('vis',-1);return'对峙持续到天亮。外来的雄狮最后转身离开，没有受到打扰。'}],
-  ['请研究者来记录',600,()=>{hit('wild',1);hit('vis',2);return'研究者拍下了它的胡须斑点，给它建了档案。'}],
-  ['照常运营',0,()=>{hit('vis',4);hit('wild',-3);return'七辆车围了过去。客人很兴奋，两只雄狮都躲进了灌丛。'}]]},
- {id:8,m:[2,3,4,5,6,7,8,9,10,11],t:'花豹带着幼崽',x:'有人在河岸林里看见一只母花豹，带着两只刚睁眼的幼崽。消息一天就传遍了营地。',if:()=>S.leo.st===2,w:7,o:[
-  ['封闭那段路一个月',0,()=>{hit('wild',4);hit('vis',-2);return'一个月后，巡护员远远看见两只幼崽跟在母亲身后，都活着。'+(S.leoC=2,'')}],
-  ['每次只准一辆车进入',0,()=>{hit('vis',3);hit('wild',-1);return'排队的客人都很安静。母花豹把幼崽挪了一次窝。'+(S.leoC=2,'')}],
-  ['不设限制',0,()=>{hit('vis',4);hit('wild',-5);return'第三天，母花豹带着一只幼崽离开了。另一只没有再出现。'+(S.leoC=1,S.leo.st=0,S.leo.k=0,'')}]]},
- {id:17,m:[5,6,7,8,9,10,11],w:7,if:()=>S.che.st===2,t:'猎豹开始奔跑之前',x:'上午十点，猎豹压低身子，盯住了一群瞪羚。它白天捕猎，全靠看得清、跑得开。五辆游猎车正朝它开过去。',o:[
-  ['让所有车停在 100 米外',0,()=>{hit('wild',2);hit('vis',2);return'它冲了出去，二十秒后，草地安静下来。车里没有人说话。'}],
-  ['只准一辆车慢慢靠近',0,()=>{hit('vis',3);hit('wild',-1);return'瞪羚先看见了车，跑远了。猎豹等了三个小时，才有第二次机会。'}],
-  ['让向导自己决定',0,()=>{hit('vis',1);hit('wild',-4);S.che.st=0;S.che.k=0;return'五辆车围了上去。猎豹起身离开，几天没有人再见到它。'}]]},
- {id:9,m:[6,7],t:'夜里的牛铃',x:'巡护员听见牛铃声。邻村的一百多头牛正在保护区里吃草，看牛的是两个十几岁的少年。',o:[
-  ['护送出界，再约牛主见面',0,()=>{hit('trust',2);return'牛主第二天来了，说家那边已经没有草了。你们谈了很久。'}],
-  ['按约定罚款',0,()=>{S.cash+=600;hit('trust',-5);return'罚款收到了。从那天起，路上打招呼的人少了。'}],
-  ['临时开放一片草场',0,()=>{S.z[3].g-=6;hit('trust',5);return'西部草场放进了牛群，约好两周后撤走。他们守了约。'}]]},
- {id:10,m:[7,8,9,10],t:'八辆车',x:'角马大批到来。邻近营地的车也跟了进来，八辆车把一处捕猎现场围得严严实实，母狮找不到出路。',o:[
-  ['只留 3 辆，其余退后等候',0,()=>{hit('wild',3);hit('vis',1);return'有客人不高兴，但十分钟后，他们看到了整个狮群走过来吃东西。'}],
-  ['派巡护员现场疏导',300,()=>{hit('wild',1);hit('vis',2);return'巡护员站在车前打手势，慢慢让出一条路。'}],
-  ['让向导自己协商',0,()=>{hit('wild',-4);hit('vis',-2);return'谁也不肯先走。母狮放弃了猎物。'}]]},
- {id:11,m:[7,8,9,10],t:'名人想夜里离路拍摄',x:'一位名人带着摄影队来了，想在夜里开车离开道路，追着狮子拍。',o:[
-  ['拒绝离路，另外提供白天的路线',0,()=>{hit('wild',2);hit('vis',1);return'他起初不快，后来发了一条视频，讲的正是“为什么我们没有追上去”。'}],
-  ['收 $6,000 特别许可费',0,()=>{S.cash+=6000;hit('wild',-5);hit('trust',-1);return'视频很火。草地上的车辙，几个月都没有消失。'}],
-  ['由巡护员全程陪同',0,()=>{S.cash+=1500;hit('wild',-1);hit('vis',2);return'巡护员坐在头车里，三次喊停。片子拍得慢，但没有惊动狮群。'}]]},
- {id:12,m:[7,8,9,10],t:'四十间房的酒店',x:'一家公司想在保护区边上建一座四十间房的酒店，已经开始找土地主谈价钱。',o:[
-  ['当面反对',0,()=>{hit('trust',-4);hit('wild',2);return'公司走了。有几户土地主觉得，你断了他们的一笔收入。'}],
-  ['劝他们改成 10 间以内',0,()=>{if(P(.55)){hit('trust',2);hit('wild',1);return'谈了三轮，他们同意改小。图纸上的游泳池也去掉了。'}hit('trust',-1);return'他们说小酒店不赚钱，事情不了了之。'}],
-  ['请土地主开会表决',0,()=>{if(S.trust>52){hit('trust',5);hit('wild',2);return'长老说：“房子多了，狮子就走了。狮子走了，谁还来？”表决没有通过。'}hit('trust',2);hit('wild',-5);return'多数人举了手。推土机下个月就要来。'}]]},
- {id:13,m:[8,9],t:'最干的一个月',x:'河水只剩几个水坑。土地主一起来找你：牛已经站不起来了，能不能多开放一片草场？',o:[
-  ['开放一片，定好期限',0,()=>{const i=ins().sort((a,b)=>S.z[b].g-S.z[a].g)[0];S.z[i].g-=9;hit('trust',7);return Z[i].n+'放进了牛群。到期那天，最后一头牛准时走了出去。'}],
-  ['出钱买草料',4500,()=>{hit('trust',6);return'两卡车干草运到村口。孩子们爬上草垛，朝你挥手。'}],
-  ['坚持原来的计划',0,()=>{hit('trust',-8);S.poison+=.06;return'他们走的时候没有回头。'}]]},
- {id:14,m:[4,5,6,7,8,9,10,11],t:'想当巡护员的姑娘',x:'村里一位二十岁的姑娘想当巡护员。父亲说，这不是女孩子该做的事。',o:[
-  ['上门和她的家人谈',0,()=>{S.rng++;hit('trust',3);return'你带着一位女管理员去喝了三次茶。第三次，父亲说：“让她试试。”'}],
-  ['先给她一个培训名额',500,()=>{hit('trust',2);return'她白天帮家里放牛，晚上学看地图。教官说，她认脚印比谁都准。'}],
-  ['等家里同意再说',0,()=>'她点点头，走了。后来你听说，她嫁到了很远的镇上。']]},
- {id:16,m:[5,6,7,8,9,10,11],t:'捐赠人来信',x:'“我去年捐的钱，指定给学校的，现在用到哪里了？”而工程正因为大雨停着。',if:()=>S.donTot>800,o:[
-  ['如实说明，附上现场照片',0,()=>{S.good=CL(S.good+.25,.4,1.5);return'他回信说：“谢谢你告诉我实情。”随信又寄来一笔钱。'+(S.don.school+=600,S.donTot+=600,'')}],
-  ['邀请他明年来看完工的教室',0,()=>{S.good=CL(S.good+.12,.4,1.5);hit('vis',1);return'他说一定来，还要带上两个朋友。'}],
-  ['先不回信，完工后再报告',0,()=>{S.good=CL(S.good-.25,.4,1.5);return'没有等到回信，他在网上写了一篇失望的文章。'}]]}];
-function landCard(){if(!S.added){const go=i=>()=>{S.z[i].in=true;S.z[i].since=S.m;S.added++;hit('trust',4);note(Z[i].n+'加入保护区',8);return'你们在地图上画下新的边界。'+(i===5?'这片草原视野开阔，瞪羚不少。草养好了，也许能等到猎豹。':'这片林子又密又静。钢丝套清干净了，也许能等到花豹。')+'土地多了，要巡护的地方也多了。'};
-    return{id:'land'+S.m,t:'两群土地主同时来了',x:'东边开阔草原和南边下游河岸林的土地主，都看见这边的草长起来了，想加入保护区。你的人手和钱，今年只够先接一片。',o:[['先接开阔草原，2500 英亩',0,go(5)],['先接下游河岸林，2500 英亩',0,go(7)],['暂时不扩大',0,()=>{hit('trust',-2);return'他们喝完茶，慢慢走了回去。'}]]}}
+ {id:1,m:[1],t:'\uE000第一次土地主大会\uE001The first landowners\' meeting\uE002',x:'\uE000签约后的第一次大会，三十多户坐在金合欢树下。一位长老站起来问：“钱什么时候到？”\uE001It is the first meeting since the lease was signed. More than thirty families sit under an acacia. An elder stands up and asks: “When does the money come?”\uE002',o:[
+  ['\uE000请酒店当场付清第一季租金\uE001Ask the lodge to pay the first quarter\'s rent on the spot\uE002',0,()=>{hit('trust',5);hit('vis',-2);return'\uE000酒店经理有些为难，但还是付了。大家数着钱，气氛轻松了许多。\uE001The lodge manager hesitated, but paid. People counted their money and the mood lightened.\uE002'}],
+  ['\uE000逐户讲清年底分红怎么算\uE001Explain the year-end dividend family by family\uE002',0,()=>{hit('trust',3);return'\uE000你讲了一整个下午：客人每付 100 美元门票，就有 50 美元年底按土地面积分。有人点头，有人还在算。\uE001You explained all afternoon: for every $100 ticket, $50 is shared at year end by land area. Some nodded. Some were still doing the sums.\uE002'}],
+  ['\uE000请大家先看第一年成果\uE001Ask everyone to wait for the first year\'s results\uE002',0,()=>{hit('trust',-3);return'\uE000长老没有说话，慢慢坐了下去。\uE001The elder said nothing, and slowly sat down.\uE002'}]]},
+ {id:2,m:[1,2],t:'\uE000到河边喝水\uE001Water at the river\uE002',x:'\uE000天旱，水塘见底。几户牧民来问，能不能让牛群穿过保护区，到河边喝水。\uE001It is dry and the ponds are empty. A few herders ask whether their cattle may cross the conservancy to drink at the river.\uE002',o:[
+  ['\uE000划一条固定的饮水通道\uE001Mark out one fixed path to water\uE002',0,()=>{hit('trust',4);S.z[4].g-=3;return'\uE000牛群每天沿着同一条路来回，踩出一条土路，别处的草保住了。\uE001The herds take the same path every day. They have worn a dirt track, but the grass elsewhere is saved.\uE002'}],
+  ['\uE000只准清晨进入\uE001Allow it only at dawn\uE002',0,()=>{hit('trust',2);return'\uE000牧民要起得更早，不过大家都守约。\uE001The herders have to get up earlier, but everyone keeps to the deal.\uE002'}],
+  ['\uE000不同意\uE001Say no\uE002',0,()=>{hit('trust',-5);S.z[4].sn+=.5;return'\uE000牧民赶着牛走了远路。夜里，还是有牛群悄悄进来。\uE001The herders took the long way round. At night, some cattle still slipped in.\uE002'}]]},
+ {id:3,m:[3,4,5],t:'\uE000路断了\uE001The road is gone\uE002',x:'\uE000一夜大雨冲垮了通往营地的土路，补给车陷在泥里。\uE001A night of heavy rain washed out the road to the camp. The supply truck is stuck in the mud.\uE002',o:[
+  ['\uE000马上请工程队修路\uE001Call in a road crew at once\uE002',3500,()=>{hit('vis',2);return'\uE000三天后路通了，花费不小。\uE001The road opened three days later, at some expense.\uE002'}],
+  ['\uE000关闭营地两周\uE001Close the camp for two weeks\uE002',0,()=>{S.close=1;hit('vis',-2);return'\uE000客人改了行程。河岸安静了两个星期，草长得很快。\uE001Guests changed their plans. The riverbank was quiet for two weeks and the grass grew fast.\uE002'}],
+  ['\uE000请村民一起修，付工钱\uE001Ask villagers to help, and pay them\uE002',2000,()=>{hit('trust',4);return'\uE000四十多个人来了，边干活边唱歌。路修得不算平，但很结实。\uE001More than forty people came, singing as they worked. The road is not very smooth, but it is solid.\uE002'}]]},
+ {id:4,m:[3,4,5],t:'\uE000冷清的雨季\uE001A quiet rainy season\uE002',x:'\uE000营地只住了两位客人。酒店经理想把门票打八折，吸引人来。\uE001Only two guests are staying at the camp. The lodge manager wants to cut the ticket price by 20% to attract more.\uE002',o:[
+  ['\uE000同意打折\uE001Agree to the discount\uE002',0,()=>{S.discount=1;return'\uE000这个月门票降到 80 美元，来了一些新客人。\uE001The ticket is $80 this month, and some new guests have come.\uE002'}],
+  ['\uE000改接研究和学生团队\uE001Host researchers and students instead\uE002',0,()=>{S.occB=.06;hit('vis',2);hit('wild',1);return'\uE000一群学生住了进来，白天跟着巡护员数动物，晚上写报告。\uE001A group of students moved in. They count animals with the rangers by day and write reports at night.\uE002'}],
+  ['\uE000维持原价\uE001Keep the price\uE002',0,()=>'\uE000营地继续冷清着，员工趁机修了帐篷。\uE001The camp stayed quiet, and the staff used the time to mend the tents.\uE002']]},
+ {id:5,m:[2,3,4,5,6,7,8,9,10,11],t:'\uE000牛棚里的狮子\uE001A lion in the enclosure\uE002',x:'\uE000凌晨三点，一只狮子跳进牛棚，咬死了两头牛。天亮时，主人坐在棚子边上，一句话也不说。\uE001At three in the morning a lion jumped into a cattle enclosure and killed two cows. At dawn the owner sits beside the fence without saying a word.\uE002',if:()=>S.fence<3,o:[
+  ['\uE000马上安排他家一人来保护区工作\uE001Give someone in his family a job at once\uE002',0,()=>{S.rng++;hit('trust',4);return'\uE000他的儿子第二天就穿上了巡护服。每月 \uE001His son put on a ranger\'s uniform the next day. His pay of \uE002'+usd(150+30*S.raise)+'\uE000，比两头牛更长久。\uE001 a month will last longer than two cows.\uE002'}],
+  ['\uE000优先给他家修防狮围栏\uE001Build his family a lion-proof fence first\uE002',1000,()=>{S.fence++;hit('trust',3);return'\uE000围栏五天修好。那天晚上，他第一次睡到了天亮。\uE001The fence was finished in five days. That night, for the first time, he slept until dawn.\uE002'}],
+  ['\uE000先登记，等下个月有预算再办\uE001Write it down and wait for next month\'s budget\uE002',0,()=>{S.vict++;hit('trust',-3);return'\uE000你把他的名字写进本子。他看了看本子，又看了看你。\uE001You wrote his name in your notebook. He looked at the notebook, and then at you.\uE002'}]]},
+ {id:6,m:[4,5,6,7,8,9,10,11],t:'\uE000有人买了农药\uE001Someone has bought pesticide\uE002',x:'\uE000一名巡护员悄悄告诉你，镇上有人买了一瓶剧毒农药，而他家并不种地。\uE001A ranger tells you quietly that a man in town has bought a bottle of deadly pesticide, although his family grows no crops.\uE002',if:()=>S.poison>.05||S.trust<50,o:[
+  ['\uE000连夜走访村里的长老\uE001Visit the village elders tonight\uE002',0,()=>{S.poison=0;hit('trust',3);return'\uE000长老听完，披上毯子出了门。第二天早上，那瓶农药放在了你的桌上。\uE001The elder listened, put on his blanket and went out. The next morning the bottle was on your desk.\uE002'}],
+  ['\uE000派队搜查附近片区\uE001Send a team to search nearby areas\uE002',800,()=>{S.poison*=.5;hit('trust',-3);return'\uE000没有找到农药，但挨家挨户的搜查让人不快。\uE001They found no pesticide, and people resented the house-to-house search.\uE002'}],
+  ['\uE000报告野生动物管理部门\uE001Report it to the wildlife authority\uE002',0,()=>{S.poison*=.4;hit('trust',-1);return'\uE000他们派人来做了登记，也讲了投毒的后果。\uE001They sent someone to make a record and explain what poisoning leads to.\uE002'}]]},
+ {id:7,m:[3,4,5,6,7,8,9,10,11],t:'\uE000外来的雄狮\uE001A strange male lion\uE002',x:'\uE000一只没见过的雄狮走进保护区，正和本地雄狮隔着一条干河沟对吼。这是狮子之间的事，你能管的只有人。\uE001A male lion nobody knows has walked into the conservancy. He and the resident male are roaring at each other across a dry riverbed. This is between lions. You can only manage the people.\uE002',if:()=>S.pride>=0,o:[
+  ['\uE000让游猎车退到 300 米外\uE001Keep vehicles 300 metres away\uE002',0,()=>{hit('wild',2);hit('vis',-1);return'\uE000对峙持续到天亮。外来的雄狮最后转身离开，没有受到打扰。\uE001The standoff lasted until dawn. In the end the stranger turned and left, undisturbed by people.\uE002'}],
+  ['\uE000请研究者来记录\uE001Ask researchers to record it\uE002',600,()=>{hit('wild',1);hit('vis',2);return'\uE000研究者拍下了它的胡须斑点，给它建了档案。\uE001The researchers photographed his whisker spots and opened a file on him.\uE002'}],
+  ['\uE000照常运营\uE001Carry on as usual\uE002',0,()=>{hit('vis',4);hit('wild',-3);return'\uE000七辆车围了过去。客人很兴奋，两只雄狮都躲进了灌丛。\uE001Seven vehicles closed in. The guests were thrilled. Both males went into the thicket.\uE002'}]]},
+ {id:8,m:[2,3,4,5,6,7,8,9,10,11],t:'\uE000花豹带着幼崽\uE001A leopard with cubs\uE002',x:'\uE000有人在河岸林里看见一只母花豹，带着两只刚睁眼的幼崽。消息一天就传遍了营地。\uE001Someone has seen a female leopard in the riverine forest with two cubs whose eyes have just opened. The news was all over the camp within a day.\uE002',if:()=>S.leo.st===2,w:7,o:[
+  ['\uE000封闭那段路一个月\uE001Close that stretch of road for a month\uE002',0,()=>{hit('wild',4);hit('vis',-2);return'\uE000一个月后，巡护员远远看见两只幼崽跟在母亲身后，都活着。\uE001A month later, rangers saw two cubs following their mother in the distance, both alive.\uE002'+(S.leoC=2,'')}],
+  ['\uE000每次只准一辆车进入\uE001Let in one vehicle at a time\uE002',0,()=>{hit('vis',3);hit('wild',-1);return'\uE000排队的客人都很安静。母花豹把幼崽挪了一次窝。\uE001The guests waited their turn quietly. The leopard moved her cubs once.\uE002'+(S.leoC=2,'')}],
+  ['\uE000不设限制\uE001Set no limits\uE002',0,()=>{hit('vis',4);hit('wild',-5);return'\uE000第三天，母花豹带着一只幼崽离开了。另一只没有再出现。\uE001On the third day the leopard left with one cub. The other was never seen again.\uE002'+(S.leoC=1,S.leo.st=0,S.leo.k=0,'')}]]},
+ {id:17,m:[5,6,7,8,9,10,11],w:7,if:()=>S.che.st===2,t:'\uE000猎豹开始奔跑之前\uE001Before the cheetah runs\uE002',x:'\uE000上午十点，猎豹压低身子，盯住了一群瞪羚。它白天捕猎，全靠看得清、跑得开。五辆游猎车正朝它开过去。\uE001Ten in the morning. A cheetah crouches low, eyes fixed on a herd of gazelles. It hunts by day and relies on a clear view and open ground. Five safari vehicles are driving towards it.\uE002',o:[
+  ['\uE000让所有车停在 100 米外\uE001Stop every vehicle 100 metres away\uE002',0,()=>{hit('wild',2);hit('vis',2);return'\uE000它冲了出去，二十秒后，草地安静下来。车里没有人说话。\uE001It burst forward. Twenty seconds later the plain was quiet again. Nobody in the vehicles said a word.\uE002'}],
+  ['\uE000只准一辆车慢慢靠近\uE001Let one vehicle move in slowly\uE002',0,()=>{hit('vis',3);hit('wild',-1);return'\uE000瞪羚先看见了车，跑远了。猎豹等了三个小时，才有第二次机会。\uE001The gazelles saw the vehicle first and ran. The cheetah waited three hours for its second chance.\uE002'}],
+  ['\uE000让向导自己决定\uE001Leave it to the guides\uE002',0,()=>{hit('vis',1);hit('wild',-4);S.che.st=0;S.che.k=0;return'\uE000五辆车围了上去。猎豹起身离开，几天没有人再见到它。\uE001Five vehicles closed in. The cheetah got up and left, and nobody saw it again for days.\uE002'}]]},
+ {id:9,m:[6,7],t:'\uE000夜里的牛铃\uE001Cowbells at night\uE002',x:'\uE000巡护员听见牛铃声。邻村的一百多头牛正在保护区里吃草，看牛的是两个十几岁的少年。\uE001Rangers hear cowbells. More than a hundred cattle from the next village are grazing in the conservancy, watched by two teenage boys.\uE002',o:[
+  ['\uE000护送出界，再约牛主见面\uE001Escort them out, then arrange to meet the owner\uE002',0,()=>{hit('trust',2);return'\uE000牛主第二天来了，说家那边已经没有草了。你们谈了很久。\uE001The owner came the next day. There was no grass left at home, he said. You talked for a long time.\uE002'}],
+  ['\uE000按约定罚款\uE001Fine them as agreed\uE002',0,()=>{S.cash+=600;hit('trust',-5);return'\uE000罚款收到了。从那天起，路上打招呼的人少了。\uE001The fine was paid. From that day, fewer people greeted you on the road.\uE002'}],
+  ['\uE000临时开放一片草场\uE001Open one pasture for a while\uE002',0,()=>{S.z[3].g-=6;hit('trust',5);return'\uE000西部草场放进了牛群，约好两周后撤走。他们守了约。\uE001The herd moved into West Pasture, with a promise to leave in two weeks. They kept their word.\uE002'}]]},
+ {id:10,m:[7,8,9,10],t:'\uE000八辆车\uE001Eight vehicles\uE002',x:'\uE000角马大批到来。邻近营地的车也跟了进来，八辆车把一处捕猎现场围得严严实实，母狮找不到出路。\uE001The wildebeest have arrived in great numbers, and vehicles from neighbouring camps have followed them in. Eight of them have boxed in a hunt, and the lionesses cannot find a way out.\uE002',o:[
+  ['\uE000只留 3 辆，其余退后等候\uE001Keep 3 and send the rest back to wait\uE002',0,()=>{hit('wild',3);hit('vis',1);return'\uE000有客人不高兴，但十分钟后，他们看到了整个狮群走过来吃东西。\uE001Some guests were annoyed. Ten minutes later, they watched the whole pride walk over to feed.\uE002'}],
+  ['\uE000派巡护员现场疏导\uE001Send rangers to direct traffic\uE002',300,()=>{hit('wild',1);hit('vis',2);return'\uE000巡护员站在车前打手势，慢慢让出一条路。\uE001The rangers stood in front of the vehicles, waving, and slowly opened a way out.\uE002'}],
+  ['\uE000让向导自己协商\uE001Let the guides sort it out\uE002',0,()=>{hit('wild',-4);hit('vis',-2);return'\uE000谁也不肯先走。母狮放弃了猎物。\uE001Nobody would leave first. The lionesses gave up their kill.\uE002'}]]},
+ {id:11,m:[7,8,9,10],t:'\uE000名人想夜里离路拍摄\uE001A celebrity wants to film off-road at night\uE002',x:'\uE000一位名人带着摄影队来了，想在夜里开车离开道路，追着狮子拍。\uE001A celebrity has arrived with a film crew and wants to drive off the road at night, chasing lions.\uE002',o:[
+  ['\uE000拒绝离路，另外提供白天的路线\uE001Refuse, and offer a daytime route\uE002',0,()=>{hit('wild',2);hit('vis',1);return'\uE000他起初不快，后来发了一条视频，讲的正是“为什么我们没有追上去”。\uE001He was unhappy at first. Later he posted a video about exactly this: “Why we did not chase them.”\uE002'}],
+  ['\uE000收 $6,000 特别许可费\uE001Charge $6,000 for a special permit\uE002',0,()=>{S.cash+=6000;hit('wild',-5);hit('trust',-1);return'\uE000视频很火。草地上的车辙，几个月都没有消失。\uE001The video was a hit. The tyre marks in the grass did not fade for months.\uE002'}],
+  ['\uE000由巡护员全程陪同\uE001Send rangers along the whole time\uE002',0,()=>{S.cash+=1500;hit('wild',-1);hit('vis',2);return'\uE000巡护员坐在头车里，三次喊停。片子拍得慢，但没有惊动狮群。\uE001The rangers sat in the lead car and called a stop three times. Filming was slow, but the pride was not disturbed.\uE002'}]]},
+ {id:12,m:[7,8,9,10],t:'\uE000四十间房的酒店\uE001A forty-room hotel\uE002',x:'\uE000一家公司想在保护区边上建一座四十间房的酒店，已经开始找土地主谈价钱。\uE001A company wants to build a forty-room hotel on the edge of the conservancy, and has begun talking prices with landowners.\uE002',o:[
+  ['\uE000当面反对\uE001Oppose it openly\uE002',0,()=>{hit('trust',-4);hit('wild',2);return'\uE000公司走了。有几户土地主觉得，你断了他们的一笔收入。\uE001The company left. Some landowners feel that you cost them an income.\uE002'}],
+  ['\uE000劝他们改成 10 间以内\uE001Persuade them to keep it to 10 rooms\uE002',0,()=>{if(P(.55)){hit('trust',2);hit('wild',1);return'\uE000谈了三轮，他们同意改小。图纸上的游泳池也去掉了。\uE001After three rounds of talks they agreed to a smaller plan. The swimming pool is gone from the drawings too.\uE002'}hit('trust',-1);return'\uE000他们说小酒店不赚钱，事情不了了之。\uE001They said a small lodge makes no money, and the matter faded away.\uE002'}],
+  ['\uE000请土地主开会表决\uE001Ask the landowners to vote\uE002',0,()=>{if(S.trust>52){hit('trust',5);hit('wild',2);return'\uE000长老说：“房子多了，狮子就走了。狮子走了，谁还来？”表决没有通过。\uE001An elder said: “More buildings, and the lions leave. If the lions leave, who will come?” The proposal was voted down.\uE002'}hit('trust',2);hit('wild',-5);return'\uE000多数人举了手。推土机下个月就要来。\uE001Most hands went up. The bulldozers arrive next month.\uE002'}]]},
+ {id:13,m:[8,9],t:'\uE000最干的一个月\uE001The driest month\uE002',x:'\uE000河水只剩几个水坑。土地主一起来找你：牛已经站不起来了，能不能多开放一片草场？\uE001Only a few pools are left in the river. The landowners come together: the cattle can no longer stand. Can you open one more pasture?\uE002',o:[
+  ['\uE000开放一片，定好期限\uE001Open one, with a fixed end date\uE002',0,()=>{const i=ins().sort((a,b)=>S.z[b].g-S.z[a].g)[0];S.z[i].g-=9;hit('trust',7);return Z[i].n+'\uE000放进了牛群。到期那天，最后一头牛准时走了出去。\uE001 was opened to the herds. On the agreed day, the last cow walked out on time.\uE002'}],
+  ['\uE000出钱买草料\uE001Pay for fodder\uE002',4500,()=>{hit('trust',6);return'\uE000两卡车干草运到村口。孩子们爬上草垛，朝你挥手。\uE001Two truckloads of hay reached the village. Children climbed the bales and waved to you.\uE002'}],
+  ['\uE000坚持原来的计划\uE001Keep to the original plan\uE002',0,()=>{hit('trust',-8);S.poison+=.06;return'\uE000他们走的时候没有回头。\uE001They did not look back as they left.\uE002'}]]},
+ {id:14,m:[4,5,6,7,8,9,10,11],t:'\uE000想当巡护员的姑娘\uE001The girl who wants to be a ranger\uE002',x:'\uE000村里一位二十岁的姑娘想当巡护员。父亲说，这不是女孩子该做的事。\uE001A twenty-year-old woman in the village wants to be a ranger. Her father says this is no work for a girl.\uE002',o:[
+  ['\uE000上门和她的家人谈\uE001Visit and talk with her family\uE002',0,()=>{S.rng++;hit('trust',3);return'\uE000你带着一位女管理员去喝了三次茶。第三次，父亲说：“让她试试。”\uE001You went with a woman warden and drank tea with them three times. The third time, the father said: “Let her try.”\uE002'}],
+  ['\uE000先给她一个培训名额\uE001Offer her a training place first\uE002',500,()=>{hit('trust',2);return'\uE000她白天帮家里放牛，晚上学看地图。教官说，她认脚印比谁都准。\uE001She herds the family\'s cattle by day and learns map reading at night. The instructor says nobody reads tracks better.\uE002'}],
+  ['\uE000等家里同意再说\uE001Wait until her family agrees\uE002',0,()=>'\uE000她点点头，走了。后来你听说，她嫁到了很远的镇上。\uE001She nodded and left. Later you heard that she had married and moved to a town far away.\uE002']]},
+ {id:16,m:[5,6,7,8,9,10,11],t:'\uE000捐赠人来信\uE001A letter from a donor\uE002',x:'\uE000“我去年捐的钱，指定给学校的，现在用到哪里了？”而工程正因为大雨停着。\uE001“The money I gave last year was for the school. Where has it gone?” And heavy rain has stopped the building work.\uE002',if:()=>S.donTot>800,o:[
+  ['\uE000如实说明，附上现场照片\uE001Tell him the truth, with photos\uE002',0,()=>{S.good=CL(S.good+.25,.4,1.5);return'\uE000他回信说：“谢谢你告诉我实情。”随信又寄来一笔钱。\uE001He wrote back: “Thank you for telling me how things really are.” He sent another gift with the letter.\uE002'+(S.don.school+=600,S.donTot+=600,'')}],
+  ['\uE000邀请他明年来看完工的教室\uE001Invite him to see the finished classroom next year\uE002',0,()=>{S.good=CL(S.good+.12,.4,1.5);hit('vis',1);return'\uE000他说一定来，还要带上两个朋友。\uE001He said he would certainly come, and bring two friends.\uE002'}],
+  ['\uE000先不回信，完工后再报告\uE001Leave it, and report when it is finished\uE002',0,()=>{S.good=CL(S.good-.25,.4,1.5);return'\uE000没有等到回信，他在网上写了一篇失望的文章。\uE001He got no reply, and wrote a disappointed article online.\uE002'}]]}];
+function landCard(){if(!S.added){const go=i=>()=>{S.z[i].in=true;S.z[i].since=S.m;S.added++;hit('trust',4);note(Z[i].n+'\uE000加入保护区\uE001 joined the conservancy\uE002',8);return'\uE000你们在地图上画下新的边界。\uE001You drew the new boundary on the map together. \uE002'+(i===5?'\uE000这片草原视野开阔，瞪羚不少。草养好了，也许能等到猎豹。\uE001This is open country with plenty of gazelles. If the grass recovers, a cheetah may come. \uE002':'\uE000这片林子又密又静。钢丝套清干净了，也许能等到花豹。\uE001This forest is dense and quiet. If the snares are cleared, a leopard may come. \uE002')+'\uE000土地多了，要巡护的地方也多了。\uE001There is more land now, and more to patrol.\uE002'};
+    return{id:'land'+S.m,t:'\uE000两群土地主同时来了\uE001Two groups of landowners arrive together\uE002',x:'\uE000东边开阔草原和南边下游河岸林的土地主，都看见这边的草长起来了，想加入保护区。你的人手和钱，今年只够先接一片。\uE001The landowners of Open Plains to the east and River Forest to the south have both seen the grass recover here, and want to join the conservancy. This year you only have the people and money to take one first.\uE002',o:[['\uE000先接开阔草原，2500 英亩\uE001Take Open Plains first, 2,500 acres\uE002',0,go(5)],['\uE000先接下游河岸林，2500 英亩\uE001Take River Forest first, 2,500 acres\uE002',0,go(7)],['\uE000暂时不扩大\uE001Do not expand for now\uE002',0,()=>{hit('trust',-2);return'\uE000他们喝完茶，慢慢走了回去。\uE001They finished their tea and walked slowly home.\uE002'}]]}}
   const c=S.z.map((q,i)=>i).filter(i=>!S.z[i].in&&ins().some(j=>ADJ(i,j))),i=c.includes(8)?8:c.sort((a,b)=>S.z[b].p-S.z[a].p)[0];
-  return{id:'land'+S.m,t:Z[i].n+'的土地主来了',x:'几户人家走了很远的路来找你。他们看见这边的草长起来了，也听说了年底分红的事，想把'+Z[i].n+'的 2500 英亩也加入保护区。',o:[
-   ['欢迎加入',0,()=>{S.z[i].in=true;S.z[i].since=S.m;S.added++;hit('trust',4);note(Z[i].n+'加入保护区',8);return'你们在地图上画下新的边界。土地多了，要巡护的地方也多了，分红也要和更多人家一起分。'}],
-   ['请他们先休牧三个月，再签约',0,()=>{S.z[i].g+=8;hit('trust',-1);return'他们商量了一会儿，答应回去试试。'}],
-   ['暂时不扩大',0,()=>{hit('trust',-2);return'他们喝完茶，慢慢走了回去。'}]]}}
-function divCard(){const per=S.pool/acres();return{id:'div',t:'年底分红大会',x:'所有土地主都来了。你当众念出全年的数字：'+Math.round(S.guests).toLocaleString('en-US')+' 人次，每英亩分到 '+per.toFixed(1)+' 美元，再加上 10 美元固定租金。'+(per<20?'人群里有人摇头，嫌分得太少。':'人群安静了一下，然后响起了掌声。'),o:[
-   ['公开全年账目，逐项说明',0,()=>{hit('trust',(per-17)*.9+3);S.dv=per;return'账本在人群里传了一圈。看得懂的人，讲给看不懂的人听。'}],
-   ['从保护区那一半里再补 $5,000',5000,()=>{hit('trust',(per-17)*.9+6);S.dv=per+5000/acres();return'每家又多了一点。你知道，明年的巡护预算会更紧。'}],
-   ['请大家坐车进保护区看看',400,()=>{const h=S.pride>=0&&S.z[S.pride].in;hit('trust',(per-17)*.9+(h?6:1));S.dv=per;return h?'很多人是第一次从车上看狮子，而不是从牛棚边上。一位老人说：“原来它们也会给孩子舔脸。”':'转了一圈没有看到狮子。不过大家都看见了，草确实长起来了。'}]]}}
+  return{id:'land'+S.m,t:Z[i].n+'\uE000的土地主来了\uE001: the landowners have come\uE002',x:'\uE000几户人家走了很远的路来找你。他们看见这边的草长起来了，也听说了年底分红的事，想把\uE001Several families have walked a long way to see you. They have seen the grass recover here and heard about the year-end dividend. They want to add the 2,500 acres of \uE002'+Z[i].n+'\uE000的 2500 英亩也加入保护区。\uE001 to the conservancy.\uE002',o:[
+   ['\uE000欢迎加入\uE001Welcome them\uE002',0,()=>{S.z[i].in=true;S.z[i].since=S.m;S.added++;hit('trust',4);note(Z[i].n+'\uE000加入保护区\uE001 joined the conservancy\uE002',8);return'\uE000你们在地图上画下新的边界。土地多了，要巡护的地方也多了，分红也要和更多人家一起分。\uE001You drew the new boundary on the map together. There is more land to patrol, and the dividend will be shared with more families.\uE002'}],
+   ['\uE000请他们先休牧三个月，再签约\uE001Ask them to rest the land for three months first\uE002',0,()=>{S.z[i].g+=8;hit('trust',-1);return'\uE000他们商量了一会儿，答应回去试试。\uE001They talked it over and agreed to go home and try.\uE002'}],
+   ['\uE000暂时不扩大\uE001Do not expand for now\uE002',0,()=>{hit('trust',-2);return'\uE000他们喝完茶，慢慢走了回去。\uE001They finished their tea and walked slowly home.\uE002'}]]}}
+function divCard(){const per=S.pool/acres();return{id:'div',t:'\uE000年底分红大会\uE001The year-end dividend meeting\uE002',x:'\uE000所有土地主都来了。你当众念出全年的数字：\uE001All the landowners are here. You read out the figures for the year: \uE002'+Math.round(S.guests).toLocaleString('en-US')+'\uE000 人次，每英亩分到 \uE001 visitor-days, and a dividend per acre of $\uE002'+per.toFixed(1)+'\uE000 美元，再加上 10 美元固定租金。\uE001, on top of the $10 fixed rent. \uE002'+(per<20?'\uE000人群里有人摇头，嫌分得太少。\uE001Some in the crowd shake their heads. They think it is too little.\uE002':'\uE000人群安静了一下，然后响起了掌声。\uE001The crowd went quiet for a moment, and then began to clap.\uE002'),o:[
+   ['\uE000公开全年账目，逐项说明\uE001Open the full accounts and explain every line\uE002',0,()=>{hit('trust',(per-17)*.9+3);S.dv=per;return'\uE000账本在人群里传了一圈。看得懂的人，讲给看不懂的人听。\uE001The account book went round the crowd. Those who could read it explained it to those who could not.\uE002'}],
+   ['\uE000从保护区那一半里再补 $5,000\uE001Add $5,000 from the conservancy\'s half\uE002',5000,()=>{hit('trust',(per-17)*.9+6);S.dv=per+5000/acres();return'\uE000每家又多了一点。你知道，明年的巡护预算会更紧。\uE001Every family got a little more. You know next year\'s patrol budget will be tighter.\uE002'}],
+   ['\uE000请大家坐车进保护区看看\uE001Drive everyone into the conservancy to look around\uE002',400,()=>{const h=S.pride>=0&&S.z[S.pride].in;hit('trust',(per-17)*.9+(h?6:1));S.dv=per;return h?'\uE000很多人是第一次从车上看狮子，而不是从牛棚边上。一位老人说：“原来它们也会给孩子舔脸。”\uE001Many of them were seeing lions from a vehicle for the first time, and not from the edge of a cattle enclosure. An old man said: “So they lick their children\'s faces too.”\uE002':'\uE000转了一圈没有看到狮子。不过大家都看见了，草确实长起来了。\uE001You drove all round and saw no lions. But everyone could see that the grass really has grown back.\uE002'}]]}}
 function nextCards(){const m=S.m;if(m===12)return[divCard()];const a=CARDS.filter(c=>!S.used[c.id]&&c.m.includes(m)&&(!c.if||c.if()));let c=m===1?CARDS[0]:null;
   if(!c){const w=a.map(q=>q.w?q.w:q.m.length<3?6:q.m.length<5?3:1.3);let r=Math.random()*w.reduce((x,y)=>x+y,0),i=0;for(;i<a.length-1&&(r-=w[i])>0;i++);c=a[i]}
   const out=c?[c]:[];if(m>=6&&m<=11&&S.added<2&&S.trust>=(S.added?64:55)&&!S.used.land&&(m-(S.lastLand||0)>=3)&&(S.lastLand||P(.6)||m>=8)){S.lastLand=m;out.push(landCard())}return out}
@@ -1233,14 +1252,14 @@ function drawMap(cv,st,opt={}){const w=Math.max(200,Math.round(cv.clientWidth||o
   for(const[a,b]of[[700,900],[1000,1150],[620,1300],[1150,800]]){c.fillStyle='#c98b4a';c.strokeStyle='#4a2f17';c.lineWidth=1.3*u;c.beginPath();c.arc(a*k,b*k,6*u,0,6.3);c.fill();c.stroke();c.beginPath();c.arc(a*k,b*k,2*u,0,6.3);c.stroke()}
   for(const i of st.post||[]){const x=((i%3)*3000+2500)*k,y=((i/3|0)*3000+2450)*k;c.fillStyle='#174a5a';c.fillRect(x-7*u,y-5*u,14*u,11*u);c.fillStyle='#fff6df';c.fillRect(x-2*u,y,4*u,6*u);c.strokeStyle='#174a5a';c.lineWidth=2*u;c.beginPath();c.moveTo(x+7*u,y-5*u);c.lineTo(x+7*u,y-18*u);c.stroke();c.fillStyle='#a3271c';c.fillRect(x+7*u,y-18*u,9*u,6*u)}
   // 狮群
-  const lion=(x,y,q,ch='狮',col='#a3271c')=>{const r=13*u;c.fillStyle=q?'rgba(243,233,205,.9)':col;c.strokeStyle='#fff6df';c.lineWidth=2*u;c.beginPath();c.arc(x,y,r,0,6.3);c.fill();c.stroke();if(q){c.strokeStyle=col;c.setLineDash([3*u,3*u]);c.stroke();c.setLineDash([])}c.fillStyle=q?col:'#fff6df';c.font=F(15*u,900);c.textAlign='center';c.textBaseline='middle';c.fillText(ch,x,y+.5)};
+  const lion=(x,y,q,ch='\uE000狮\uE001Li\uE002',col='#a3271c')=>{const r=13*u;c.fillStyle=q?'rgba(243,233,205,.9)':col;c.strokeStyle='#fff6df';c.lineWidth=2*u;c.beginPath();c.arc(x,y,r,0,6.3);c.fill();c.stroke();if(q){c.strokeStyle=col;c.setLineDash([3*u,3*u]);c.stroke();c.setLineDash([])}c.fillStyle=q?col:'#fff6df';c.font=F(15*u,900);c.textAlign='center';c.textBaseline='middle';c.fillText(X(ch),x,y+.5)};
   if(st.pride>=0&&(z[st.pride].in||st.collar)){lion(((st.pride%3)*3000+2050)*k,((st.pride/3|0)*3000+1350)*k);
-    if(st.nl&&!opt.plain){const x=((st.pride%3)*3000+2050)*k,y=((st.pride/3|0)*3000+1350)*k+15*u,t=st.nl[0]+' 大'+(st.nl[1]?' '+st.nl[1]+' 小':'');c.font=F(Math.max(12,13*u),700);c.textAlign='center';c.textBaseline='top';c.lineJoin='round';c.strokeStyle='rgba(243,233,205,.92)';c.lineWidth=4;c.strokeText(t,x,y);c.fillStyle='#a3271c';c.fillText(t,x,y)}}
-  for(const[q,ch,col]of[[st.leo,'花','#5b3a1c'],[st.che,'猎','#9a5b0c']])if(q&&q.st&&z[q.z]&&z[q.z].in)lion(((q.z%3)*3000+(ch==='花'?1750:1150))*k,((q.z/3|0)*3000+(ch==='花'?2250:1500))*k,q.st===1,ch,col);
+    if(st.nl&&!opt.plain){const x=((st.pride%3)*3000+2050)*k,y=((st.pride/3|0)*3000+1350)*k+15*u,t=X(TR(st.nl[0]+` 大`+(st.nl[1]?` ${st.nl[1]} 小`:``),st.nl[0]+` ad`+(st.nl[1]?`, ${st.nl[1]} cubs`:``)));c.font=F(Math.max(12,13*u),700);c.textAlign='center';c.textBaseline='top';c.lineJoin='round';c.strokeStyle='rgba(243,233,205,.92)';c.lineWidth=4;c.strokeText(t,x,y);c.fillStyle='#a3271c';c.fillText(t,x,y)}}
+  for(const[q,ch,col]of[[st.leo,'\uE000花\uE001Le\uE002','#5b3a1c'],[st.che,'\uE000猎\uE001Ch\uE002','#9a5b0c']])if(q&&q.st&&z[q.z]&&z[q.z].in)lion(((q.z%3)*3000+(ch==='\uE000花\uE001Le\uE002'?1750:1150))*k,((q.z/3|0)*3000+(ch==='\uE000花\uE001Le\uE002'?2250:1500))*k,q.st===1,ch,col);
   // 巡护队
-  (st.at||[]).slice(0,st.nt===undefined?2:st.nt).forEach((i,t)=>{const x=((i%3)*3000+700+t*620)*k,y=((i/3|0)*3000+2520)*k;c.fillStyle='#174a5a';c.strokeStyle='#fff6df';c.lineWidth=2*u;c.beginPath();c.arc(x,y,11.5*u,0,6.3);c.fill();c.stroke();c.fillStyle='#fff6df';c.font=F(13*u,700);c.textAlign='center';c.textBaseline='middle';c.fillText('一二三'[t],x,y+.5)});
+  (st.at||[]).slice(0,st.nt===undefined?2:st.nt).forEach((i,t)=>{const x=((i%3)*3000+700+t*620)*k,y=((i/3|0)*3000+2520)*k;c.fillStyle='#174a5a';c.strokeStyle='#fff6df';c.lineWidth=2*u;c.beginPath();c.arc(x,y,11.5*u,0,6.3);c.fill();c.stroke();c.fillStyle='#fff6df';c.font=F(13*u,700);c.textAlign='center';c.textBaseline='middle';c.fillText(X(['\uE000一\uE0011\uE002','\uE000二\uE0012\uE002','\uE000三\uE0013\uE002'][t]),x,y+.5)});
   // 片区名
-  if(!opt.plain)z.forEach((q,i)=>{const x=(i%3)*w/3+8*u,y=(i/3|0)*w/3+9*u,fs=Math.max(13,14.5*u);c.font=F(fs,q.in?900:600);c.textAlign='left';c.textBaseline='top';c.lineJoin='round';c.strokeStyle='rgba(243,233,205,.92)';c.lineWidth=4;c.strokeText(Z[i].n,x,y);c.fillStyle=q.in?'#2b2416':'#64563b';c.fillText(Z[i].n,x,y)});
+  if(!opt.plain&&!(LG.en&&w<330))z.forEach((q,i)=>{const x=(i%3)*w/3+8*u,y=(i/3|0)*w/3+9*u,fs=Math.max(13,14.5*u);c.font=F(fs,q.in?900:600);c.textAlign='left';c.textBaseline='top';c.lineJoin='round';c.strokeStyle='rgba(243,233,205,.92)';c.lineWidth=4;c.strokeText(X(Z[i].n),x,y);c.fillStyle=q.in?'#2b2416':'#64563b';c.fillText(X(Z[i].n),x,y)});
   if(opt.hi)for(const i of opt.hi){c.strokeStyle='#174a5a';c.lineWidth=4*u;c.strokeRect((i%3)*w/3+4*u,(i/3|0)*w/3+4*u,w/3-8*u,w/3-8*u)}
   if(opt.sel>=0){c.strokeStyle='#d8a018';c.lineWidth=4*u;c.strokeRect((opt.sel%3)*w/3+5*u,(opt.sel/3|0)*w/3+5*u,w/3-10*u,w/3-10*u)}}
 const view=()=>({z:S.z,post:S.post,pride:S.pride,collar:S.collar,at:S.at,nt:nTeam(),leo:S.leo,che:S.che,nl:[ad().filter(l=>!l.out).length,cubs().length]});
@@ -1259,38 +1278,38 @@ function face(l){const k=l.k||l.s,st='stroke="#2b2416" stroke-width="1.6" stroke
 const known=l=>l.st==='ok'||!(S.unseen||[]).includes(l);
 function catRows(end){const r=(l,t,x)=>'<li>'+face(l)+'<div><b>'+t+'</b><span>'+x+'</span></div></li>',here=S.pride>=0&&S.z[S.pride].in;
   let o=S.lions.map(l=>{const dead=l.st==='dead'&&known(l),mom=l.mom&&S.lions.find(q=>q.id===l.mom);
-    return r(dead?l:{...l,st:'ok'},l.n+'　'+(l.s==='C'?'幼狮':(l.s==='F'?'母狮，':'雄狮，')+l.y+' 岁'),dead?l.end+' 月死亡：'+l.why:l.s==='C'?mom.n+'的孩子，'+l.from+' 月第一次露面'+(end?'，年底还活着':''):l.d+(l.out?'。正独自带崽':''))}).join('');
-  const b=(k,c,n,a,no)=>c.first||c.tr?r({k,s:k},n,(c.tr?c.tr+' 月发现脚印。':'')+(c.first?c.first+' 月第一次看到。':'还没有人亲眼见到。')+(c.st===2?'现在在'+Z[c.z].n+'。':c.first?'最近没有出现。':'')+a):end?r({k,s:k,st:'dead'},n,no):'';
-  o+=b('leo',S.leo,'花豹',S.leoC?'有 '+S.leoC+' 只幼崽活下来。':'','今年没有出现。它需要林木茂密、猎物多、没有钢丝套的河岸林。')+b('che',S.che,'猎豹','','今年没有出现。它需要视野开阔、瞪羚多、牛群和车辆少的草原。');
+    return r(dead?l:{...l,st:'ok'},l.n+'\uE000　\uE001 · \uE002'+(l.s==='C'?'\uE000幼狮\uE001Cub \uE002':(l.s==='F'?'\uE000母狮，\uE001lioness, age \uE002':'\uE000雄狮，\uE001male, age \uE002')+l.y+'\uE000 岁\uE001\uE002'),dead?TR(l.end+` 月死亡：`,`Died in ${MON[l.end-1]}: `)+l.why:l.s==='C'?mom.n+'\uE000的孩子，\uE001\'s cub, \uE002'+TR(l.from+` 月第一次露面`,`first seen in `+MON[l.from-1])+(end?'\uE000，年底还活着\uE001, still alive at year end\uE002':''):l.d+(l.out?'\uE000。正独自带崽\uE001. Raising cubs alone at the moment\uE002':''))}).join('');
+  const b=(k,c,n,a,no)=>c.first||c.tr?r({k,s:k},n,(c.tr?mo(c.tr)+'\uE000发现脚印。\uE001: tracks found. \uE002':'')+(c.first?mo(c.first)+'\uE000第一次看到。\uE001: first seen. \uE002':'\uE000还没有人亲眼见到。\uE001Nobody has seen it yet. \uE002')+(c.st===2?'\uE000现在在\uE001Now in \uE002'+Z[c.z].n+'\uE000。\uE001. \uE002':c.first?'\uE000最近没有出现。\uE001Not seen lately. \uE002':'')+a):end?r({k,s:k,st:'dead'},n,no):'';
+  o+=b('leo',S.leo,'\uE000花豹\uE001Leopard\uE002',S.leoC?'\uE000有 \uE001\uE002'+S.leoC+'\uE000 只幼崽活下来。\uE001 cubs survived.\uE002':'','\uE000今年没有出现。它需要林木茂密、猎物多、没有钢丝套的河岸林。\uE001Did not appear this year. It needs dense riverine forest, plenty of prey and no snares.\uE002')+b('che',S.che,'\uE000猎豹\uE001Cheetah\uE002','','\uE000今年没有出现。它需要视野开阔、瞪羚多、牛群和车辆少的草原。\uE001Did not appear this year. It needs open country, plenty of gazelles, and few cattle or vehicles.\uE002');
   return'<ul class="cats">'+o+'</ul>'}
-function roster(){const a=ad().length,c=S.lions.filter(l=>l.s==='C'&&(l.st==='ok'||!known(l))).length,op=$('cats').open;$('cats').innerHTML='<summary>大猫名册：'+(a?'狮子 '+a+' 大'+(c?' '+c+' 小':''):'狮群已经消失')+(S.leo.st===2?'，花豹':'')+(S.che.st===2?'，猎豹':'')+'</summary>'+catRows();$('cats').open=op}
+function roster(){const a=ad().length,c=S.lions.filter(l=>l.s==='C'&&(l.st==='ok'||!known(l))).length,op=$('cats').open;$('cats').innerHTML='<summary>\uE000大猫名册：\uE001Big cats · \uE002'+(a?'\uE000狮子 \uE001Lions: \uE002'+a+'\uE000 大\uE001 adults\uE002'+(c?' '+c+'\uE000 小\uE001 cubs\uE002':''):'\uE000狮群已经消失\uE001the pride is gone\uE002')+(S.leo.st===2?'\uE000，花豹\uE001, leopard\uE002':'')+(S.che.st===2?'\uE000，猎豹\uE001, cheetah\uE002':'')+'</summary>'+catRows();$('cats').open=op}
 /* 存档：每月开始时存一次，只留在这台设备的浏览器里 */
-const KEY='guardian.save.2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},wipe=()=>{try{localStorage.removeItem(KEY)}catch(e){}},load=()=>{try{const q=JSON.parse(localStorage.getItem(KEY));return q&&q.lions&&q.z&&q.m>=1&&q.m<=12&&!q.over?q:null}catch(e){return null}};
+const KEY='guardian.save.2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},wipe=()=>{try{localStorage.removeItem(KEY)}catch(e){}},load=()=>{try{const q=JSON.parse(localStorage.getItem(KEY));if(!(q&&q.lions&&q.z&&q.m>=1&&q.m<=12&&!q.over))return null;for(const l of q.lions){const o=PRIDE.find(p=>p.id===l.id);if(o){l.n=o.n;l.d=o.d}else l.n=CUBN[l.id.slice(1)%CUBN.length]}return q}catch(e){return null}};
 
 /* ================= 界面 ================= */
 const pan=$('pan');
 function paint(){drawMap($('gm'),view(),{sel:selZ,hi:open&&dec(open)&&dec(open).zone?ins().filter(dec(open).zf||(()=>true)):null});zinfo();roster()}
 function word(v,a){return v<25?a[0]:v<45?a[1]:v<65?a[2]:a[3]}
-function zinfo(){const i=selZ;if(i<0){$('zi').innerHTML='红线以内是保护区。草越绿，草场越好；深色小点是猎物，白色方块是牛群。圆标“狮”“花”“猎”是狮群、花豹和猎豹，虚线表示只发现脚印。点一个片区看详情。';return}
-  const q=S.z[i],kn=patAt(i)>0||S.survey>=S.m;$('zi').innerHTML='<b>'+Z[i].n+'</b>　'+Z[i].d+'。'+(q.in?'':'还不在保护区内。')+'<br>草场'+word(q.g,['很薄','偏薄','不错','茂盛'])+'，猎物'+word(q.p,['稀少','不多','不少','很多'])+'，牛群'+(q.c<10?'很少':q.c<30?'有一些':'很多')+'。'+(q.in?'钢丝套：'+(kn?(q.sn<1?'几乎没有':q.sn<4?'少量':'很多'):'不清楚，没有巡护队驻守'):'')}
-function gauges(d){const G=[['wild','野生动物'],['trust','社区信任'],['cash','保护区资金'],['vis','游客体验']];
+function zinfo(){const i=selZ;if(i<0){$('zi').innerHTML='\uE000红线以内是保护区。草越绿，草场越好；深色小点是猎物，白色方块是牛群。圆标“狮”“花”“猎”是狮群、花豹和猎豹，虚线表示只发现脚印。点一个片区看详情。\uE001The conservancy lies inside the red line. Greener means better grass; dark dots are prey and white squares are cattle. “Li”, “Le” and “Ch” mark the pride, the leopard and the cheetah; a dashed ring means only tracks were found. Tap an area for details.\uE002';return}
+  const q=S.z[i],kn=patAt(i)>0||S.survey>=S.m;$('zi').innerHTML='<b>'+Z[i].n+'</b>\uE000　\uE001 · \uE002'+Z[i].d+'\uE000。\uE001. \uE002'+(q.in?'':'\uE000还不在保护区内。\uE001Not yet part of the conservancy. \uE002')+'<br>\uE000草场\uE001Grass: \uE002'+word(q.g,['\uE000很薄\uE001very thin\uE002','\uE000偏薄\uE001thin\uE002','\uE000不错\uE001good\uE002','\uE000茂盛\uE001lush\uE002'])+'\uE000，猎物\uE001; prey: \uE002'+word(q.p,['\uE000稀少\uE001scarce\uE002','\uE000不多\uE001few\uE002','\uE000不少\uE001fair\uE002','\uE000很多\uE001many\uE002'])+'\uE000，牛群\uE001; cattle: \uE002'+(q.c<10?'\uE000很少\uE001few\uE002':q.c<30?'\uE000有一些\uE001some\uE002':'\uE000很多\uE001many\uE002')+'\uE000。\uE001. \uE002'+(q.in?'\uE000钢丝套：\uE001Snares: \uE002'+(kn?(q.sn<1?'\uE000几乎没有\uE001almost none\uE002':q.sn<4?'\uE000少量\uE001a few\uE002':'\uE000很多\uE001many\uE002'):'\uE000不清楚，没有巡护队驻守\uE001unknown, as no patrol is based here\uE002'):'')}
+function gauges(d){const G=[['wild','\uE000野生动物\uE001Wildlife\uE002'],['trust','\uE000社区信任\uE001Trust\uE002'],['cash','\uE000保护区资金\uE001Funds\uE002'],['vis','\uE000游客体验\uE001Visitors\uE002']];
   $('gs').innerHTML=G.map(([k,n])=>{const v=S[k],p=k==='cash'?CL(v/60000*100):v,x=d&&d[k],t=x&&Math.abs(x)>=.5?'<em class="'+(x>0?'up':'dn')+'">'+(x>0?'+':'−')+(k==='cash'?Math.abs(Math.round(x)).toLocaleString('en-US'):Math.abs(Math.round(x)))+'</em>':'';
     return'<div class="g'+((k==='cash'?v<6000:v<22)?' low':'')+'"><span>'+n+'</span><b>'+(k==='cash'?usd(v):Math.round(v))+'</b>'+t+'<u><i style="width:'+p+'%"></i></u></div>'}).join('');
-  $('mon').textContent=S.m+' 月';$('sea').textContent=SEA[S.m-1];$('pips').innerHTML=SEA.map((_,i)=>'<i class="'+(i+1<S.m?'d':i+1===S.m?'n':'')+'"></i>').join('')}
+  $('mon').textContent=mo(S.m);$('sea').textContent=SEA[S.m-1];$('pips').innerHTML=SEA.map((_,i)=>'<i class="'+(i+1<S.m?'d':i+1===S.m?'n':'')+'"></i>').join('')}
 const top0=()=>{if(innerWidth<=820){const y=pan.getBoundingClientRect().top+scrollY-70;if(scrollY>y||pan.getBoundingClientRect().top>innerHeight*.62)scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
 let queue=[];
 function monthStart(){save();picks=[];open=null;queue=nextCards();gauges(S.d);paint();showCard()}
 function showCard(){const c=queue.shift();if(!c){decide();return}S.used[c.id]=1;
-  pan.innerHTML='<p class="kick">'+S.m+' 月的事</p><h2>'+c.t+'</h2><p>'+c.x+'</p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" id="o'+i+'"'+(o[1]>S.cash?' disabled':'')+'><span>'+o[0]+'</span>'+(o[1]?'<small>'+usd(o[1])+'</small>':'')+'</button>').join('')+'</div>';
+  pan.innerHTML='<p class="kick">'+mo(S.m)+'\uE000的事\uE001: event\uE002</p><h2>'+c.t+'</h2><p>'+c.x+'</p><div class="opts">'+c.o.map((o,i)=>'<button class="opt" id="o'+i+'"'+(o[1]>S.cash?' disabled':'')+'><span>'+o[0]+'</span>'+(o[1]?'<small>'+usd(o[1])+'</small>':'')+'</button>').join('')+'</div>';
   c.o.forEach((o,i)=>$('o'+i).onclick=()=>{const b={wild:S.wild,trust:S.trust,vis:S.vis,cash:S.cash};S.cash-=o[1];const t=o[2](S);const d={};for(const k in b)d[k]=S[k]-b[k];gauges(d);paint();
-    pan.innerHTML='<p class="kick">'+o[0]+'</p><h2>'+c.t+'</h2><p>'+t+'</p><button class="go" id="nx">继续</button>';$('nx').onclick=()=>{gauges();showCard()};top0()});top0()}
+    pan.innerHTML='<p class="kick">'+o[0]+'</p><h2>'+c.t+'</h2><p>'+t+'</p><button class="go" id="nx">\uE000继续\uE001Continue\uE002</button>';$('nx').onclick=()=>{gauges();showCard()};top0()});top0()}
 function decide(){gauges();const list=DEC.filter(d=>d.c===tab);
-  let h='<p class="kick">'+S.m+' 月的决定</p><h2>这个月做什么？</h2><p>最多选 3 项，也可以什么都不做。</p><div class="tabs" role="tablist">'+Object.keys(CAT).map(k=>'<button role="tab" id="tb_'+k+'" aria-selected="'+(k===tab)+'">'+CAT[k]+'</button>').join('')+'</div>';
-  if(tab==='don')h+=donHtml();else{if(tab==='patrol')h+='<p class="acc">'+S.at.slice(0,nTeam()).map((z,i)=>NM[i]+'（'+BY[teamBy(i)]+'）在'+Z[z].n).join('；')+'。</p>';
-   h+='<div class="its">'+list.map(d=>{const on=has(d.id),ok=on||((!d.ok||d.ok())&&picks.length<3&&pickCost()+(d.cost||0)<=S.cash),p=picks.find(p=>p.id===d.id);let c=[];if(d.cost)c.push(usd(d.cost));if(d.mon)c.push('每月 '+usd(d.mon()));
-     let r='<button class="it'+(on?' on':'')+'" id="d_'+d.id+'"'+(ok?'':' disabled')+'><div><strong>'+d.n+(p&&p.z!==undefined?'：'+(p.t!==undefined?NM[p.t]+'去':'')+Z[p.z].n:'')+'</strong><small>'+c.join('，')+'</small></div><p>'+(typeof d.d==='function'?d.d():d.d)+'</p></button>';
-     if(open===d.id)r+='<div class="pickz">'+(d.team?'<p>哪支队伍？</p><div class="chips" style="margin-bottom:10px">'+S.at.slice(0,nTeam()).map((z,i)=>'<button class="chip" id="t_'+i+'" aria-pressed="'+(openT===i)+'">'+NM[i]+'</button>').join('')+'</div>':'')+'<p>哪个片区？也可以直接点地图。</p><div class="chips">'+ins().filter(d.zf||(()=>true)).map(i=>'<button class="chip" id="z_'+i+'">'+Z[i].n+'</button>').join('')+'</div></div>';return r}).join('')+'</div>'}
-  h+='<div class="sum"><span>已选 '+picks.length+' / 3</span><span>花费 <b>'+usd(pickCost())+'</b></span></div><button class="go" id="adv">过完 '+S.m+' 月</button>';pan.innerHTML=h;
+  let h='<p class="kick">'+mo(S.m)+'\uE000的决定\uE001: decisions\uE002</p><h2>\uE000这个月做什么？\uE001What will you do this month?\uE002</h2><p>\uE000最多选 3 项，也可以什么都不做。\uE001Choose up to 3, or none at all.\uE002</p><div class="tabs" role="tablist">'+Object.keys(CAT).map(k=>'<button role="tab" id="tb_'+k+'" aria-selected="'+(k===tab)+'">'+CAT[k]+'</button>').join('')+'</div>';
+  if(tab==='don')h+=donHtml();else{if(tab==='patrol')h+='<p class="acc">'+S.at.slice(0,nTeam()).map((z,i)=>NM[i]+'\uE000（\uE001 (\uE002'+BY[teamBy(i)]+'\uE000）在\uE001) in \uE002'+Z[z].n).join('\uE000；\uE001; \uE002')+'\uE000。\uE001. \uE002</p>';
+   h+='<div class="its">'+list.map(d=>{const on=has(d.id),ok=on||((!d.ok||d.ok())&&picks.length<3&&pickCost()+(d.cost||0)<=S.cash),p=picks.find(p=>p.id===d.id);let c=[];if(d.cost)c.push(usd(d.cost));if(d.mon)c.push('\uE000每月 \uE001monthly \uE002'+usd(d.mon()));
+     let r='<button class="it'+(on?' on':'')+'" id="d_'+d.id+'"'+(ok?'':' disabled')+'><div><strong>'+d.n+(p&&p.z!==undefined?'\uE000：\uE001: \uE002'+(p.t!==undefined?NM[p.t]+'\uE000去\uE001 to \uE002':'')+Z[p.z].n:'')+'</strong><small>'+c.join('\uE000，\uE001, \uE002')+'</small></div><p>'+(typeof d.d==='function'?d.d():d.d)+'</p></button>';
+     if(open===d.id)r+='<div class="pickz">'+(d.team?'<p>\uE000哪支队伍？\uE001Which team?\uE002</p><div class="chips" style="margin-bottom:10px">'+S.at.slice(0,nTeam()).map((z,i)=>'<button class="chip" id="t_'+i+'" aria-pressed="'+(openT===i)+'">'+NM[i]+'</button>').join('')+'</div>':'')+'<p>\uE000哪个片区？也可以直接点地图。\uE001Which area? You can also tap the map.\uE002</p><div class="chips">'+ins().filter(d.zf||(()=>true)).map(i=>'<button class="chip" id="z_'+i+'">'+Z[i].n+'</button>').join('')+'</div></div>';return r}).join('')+'</div>'}
+  h+='<div class="sum"><span>\uE000已选 \uE001Chosen \uE002'+picks.length+' / 3</span><span>\uE000花费 \uE001Cost \uE002<b>'+usd(pickCost())+'</b></span></div><button class="go" id="adv">'+TR(`过完 ${S.m} 月`,`Finish `+MON[S.m-1])+'</button>';pan.innerHTML=h;
   for(const k in CAT)$('tb_'+k).onclick=()=>{tab=k;open=null;decide();paint()};
   for(const d of list)if($('d_'+d.id))$('d_'+d.id).onclick=()=>{if(has(d.id)){picks=picks.filter(p=>p.id!==d.id);open=null}else if(d.zone){open=open===d.id?null:d.id;openT=0}else picks.push({id:d.id});decide();paint()};
   if(open){for(let i=0;i<3;i++)if($('t_'+i))$('t_'+i).onclick=()=>{openT=i;decide()};for(const i of ins())if($('z_'+i))$('z_'+i).onclick=()=>choose(i)}
@@ -1298,68 +1317,74 @@ function decide(){gauges();const list=DEC.filter(d=>d.c===tab);
 let openT=0;
 function choose(i){const d=dec(open);if(!d||!S.z[i].in||(d.zf&&!d.zf(i)))return;picks.push({id:d.id,z:i,t:d.team?openT:undefined});open=null;decide();paint()}
 function donHtml(){const b=(id,n,c,k,t,ok)=>'<button class="it" id="'+id+'"'+(S.don[k]>=c&&ok?'':' disabled')+'><div><strong>'+n+'</strong><small>'+usd(c)+'</small></div><p>'+t+'</p></button>';
-  return'<p class="acc">每笔捐款都由捐赠人指定用途，只能用在那里。这些项目不占决定名额。</p><div class="ln"><span>指定用于巡护</span><b>'+usd(S.don.patrol)+'</b></div><div class="ln"><span>指定用于学校</span><b>'+usd(S.don.school)+'</b></div><div class="its">'
-   +(S.unrep?'<button class="it" id="rp"><div><strong>给捐赠人寄出进展汇报</strong><small>不花钱</small></div><p>附上照片和账目，告诉他们钱用在了哪里。</p></button>':'')
-   +b('dm','用捐款买一辆摩托车',2000,'patrol','每月油费 $100 由保护区出。',S.moto<3)+'<button class="it" id="dt"'+(S.truck<3&&S.don.patrol>=8000&&S.cash-pickCost()>=30000-Math.min(30000,S.don.patrol)?'':' disabled')+'><div><strong>用捐款买一辆巡护车</strong><small>$30,000</small></div><p>捐款满 $8,000 就可以买，不够的部分由保护区补上。每月油费和保养 $600。</p></button>'
-   +SCH.filter(q=>!S.sch[q[0]]).map(q=>b('s_'+q[0],q[1],q[2],'school',{desk:'两个年级不用再坐在地上写字。',tank:'雨水存得住，晚上能看书。',lunch:'旱季里，这可能是孩子一天中唯一的正餐。',room:'低年级不用再挤在树下上课。'}[q[0]],true)).join('')+'</div>'}
+  return'<p class="acc">\uE000每笔捐款都由捐赠人指定用途，只能用在那里。这些项目不占决定名额。\uE001Donors decide what each gift is for, and it can only be spent on that. These projects do not count towards your 3 choices.\uE002</p><div class="ln"><span>\uE000指定用于巡护\uE001For patrols\uE002</span><b>'+usd(S.don.patrol)+'</b></div><div class="ln"><span>\uE000指定用于学校\uE001For schools\uE002</span><b>'+usd(S.don.school)+'</b></div><div class="its">'
+   +(S.unrep?'<button class="it" id="rp"><div><strong>\uE000给捐赠人寄出进展汇报\uE001Send donors a progress report\uE002</strong><small>\uE000不花钱\uE001free\uE002</small></div><p>\uE000附上照片和账目，告诉他们钱用在了哪里。\uE001Include photos and accounts, and tell them where the money went.\uE002</p></button>':'')
+   +b('dm','\uE000用捐款买一辆摩托车\uE001Buy a motorbike with donations\uE002',2000,'patrol','\uE000每月油费 $100 由保护区出。\uE001The conservancy pays $100 a month for fuel.\uE002',S.moto<3)+'<button class="it" id="dt"'+(S.truck<3&&S.don.patrol>=8000&&S.cash-pickCost()>=30000-Math.min(30000,S.don.patrol)?'':' disabled')+'><div><strong>\uE000用捐款买一辆巡护车\uE001Buy a patrol vehicle with donations\uE002</strong><small>$30,000</small></div><p>\uE000捐款满 $8,000 就可以买，不够的部分由保护区补上。每月油费和保养 $600。\uE001Available once patrol gifts reach $8,000; the conservancy pays the rest. Fuel and upkeep are $600 a month.\uE002</p></button>'
+   +SCH.filter(q=>!S.sch[q[0]]).map(q=>b('s_'+q[0],q[1],q[2],'school',{desk:'\uE000两个年级不用再坐在地上写字。\uE001Two classes no longer have to sit on the ground to write.\uE002',tank:'\uE000雨水存得住，晚上能看书。\uE001Rainwater can be stored, and pupils can read at night.\uE002',lunch:'\uE000旱季里，这可能是孩子一天中唯一的正餐。\uE001In the dry season this may be a child\'s only proper meal of the day.\uE002',room:'\uE000低年级不用再挤在树下上课。\uE001The youngest classes no longer have to squeeze under a tree.\uE002'}[q[0]],true)).join('')+'</div>'}
 function spent(k,c,t){S.don[k]-=c;S.donLog.push([t,c]);S.unrep=S.unrep||1;S.idle=0;gauges();decide();paint()}
-function donWire(){if($('rp'))$('rp').onclick=()=>{S.unrep=0;S.good=CL(S.good+.2,.4,1.5);gauges();decide()};$('dm').onclick=()=>{S.moto++;spent('patrol',2000,'摩托车')};$('dt').onclick=()=>{const a=Math.min(30000,S.don.patrol);S.truck++;S.cash-=30000-a;spent('patrol',a,'巡护车')};
-  for(const q of SCH)if($('s_'+q[0]))$('s_'+q[0]).onclick=()=>{S.sch[q[0]]=1;S.schN++;hit('trust',q[3]);if(q[0]==='room')note('新教室落成',7);spent('school',q[2],q[1])}}
+function donWire(){if($('rp'))$('rp').onclick=()=>{S.unrep=0;S.good=CL(S.good+.2,.4,1.5);gauges();decide()};$('dm').onclick=()=>{S.moto++;spent('patrol',2000,'\uE000摩托车\uE001motorbike\uE002')};$('dt').onclick=()=>{const a=Math.min(30000,S.don.patrol);S.truck++;S.cash-=30000-a;spent('patrol',a,'\uE000巡护车\uE001patrol vehicle\uE002')};
+  for(const q of SCH)if($('s_'+q[0]))$('s_'+q[0]).onclick=()=>{S.sch[q[0]]=1;S.schN++;hit('trust',q[3]);if(q[0]==='room')note('\uE000新教室落成\uE001The new classroom is finished\uE002',7);spent('school',q[2],q[1])}}
 function applyPicks(){for(const p of picks){const d=dec(p.id);S.cash-=d.cost||0;d.f(p)}picks=[];open=null}
 function run(){applyPicks();advance();const q=incNow();gauges(S.d);paint();if(q)incident(q);else settle()}
-function settle(extra){const f=check();const w=S.why,D=S.d;const row=(k,n)=>'<li><b>'+n+'</b><span>'+w[k].join('。')+'。</span></li>';gauges(D);paint();
-  let don='';if(S.newDon&&S.newDon.length){const a=S.newDon.reduce((x,y)=>x+y[1],0),p=S.newDon.filter(y=>y[0]==='patrol').reduce((x,y)=>x+y[1],0);don='<li><b>捐赠</b><span>收到 '+S.newDon.length+' 笔，共 '+usd(a)+(p?'，巡护 '+usd(p):'')+(a-p?'，学校 '+usd(a-p):'')+'。</span></li>'}
+function settle(extra){const f=check();const w=S.why,D=S.d;const row=(k,n)=>'<li><b>'+n+'</b><span>'+w[k].join('\uE000。\uE001. \uE002')+'\uE000。\uE001. \uE002</span></li>';gauges(D);paint();
+  let don='';if(S.newDon&&S.newDon.length){const a=S.newDon.reduce((x,y)=>x+y[1],0),p=S.newDon.filter(y=>y[0]==='patrol').reduce((x,y)=>x+y[1],0);don='<li><b>\uE000捐赠\uE001Gifts\uE002</b><span>\uE000收到 \uE001Received \uE002'+S.newDon.length+'\uE000 笔，共 \uE001 gifts totalling \uE002'+usd(a)+(p?'\uE000，巡护 \uE001; patrols \uE002'+usd(p):'')+(a-p?'\uE000，学校 \uE001; schools \uE002'+usd(a-p):'')+'\uE000。\uE001. \uE002</span></li>'}
   const lz=S.pride>=0&&S.z[S.pride].in;push();
-  pan.innerHTML='<p class="kick">'+S.m+' 月月报</p><h2>'+(!fem().length?'狮群消失了':S.pride<0?'狮群不见了':S.streak>=3?'狮群第 '+S.streak+' 个月留在这里':lz?'狮群来到'+Z[S.pride].n:'狮群还在保护区外')+'</h2>'+(extra?'<p>'+extra+'</p>':'')+'<ul class="why">'+row('wild','野生动物')+row('trust','社区信任').replace('<span>。</span>','<span>'+(D.trust<0?'这个月没有新的合作，信任慢慢变淡。':D.trust>0?'大家的日子平稳，信任在慢慢积累。':'没有大事。')+'</span>')+(w.cat&&w.cat.length?row('cat','大猫'):'')+row('cash','资金')+row('vis','游客')+don+'</ul><button class="go" id="nx">'+(f?'查看结果':S.m===12?'查看年度报告':'进入 '+(S.m+1)+' 月')+'</button>';
+  pan.innerHTML='<p class="kick">'+mo(S.m)+'\uE000月报\uE001 report\uE002</p><h2>'+(!fem().length?'\uE000狮群消失了\uE001The pride is gone\uE002':S.pride<0?'\uE000狮群不见了\uE001The pride has vanished\uE002':S.streak>=3?TR(`狮群第 ${S.streak} 个月留在这里`,`The pride has stayed ${S.streak} months`):lz?'\uE000狮群来到\uE001The pride has come to \uE002'+Z[S.pride].n:'\uE000狮群还在保护区外\uE001The pride is still outside\uE002')+'</h2>'+(extra?'<p>'+extra+'</p>':'')+'<ul class="why">'+row('wild','\uE000野生动物\uE001Wildlife\uE002')+row('trust','\uE000社区信任\uE001Trust\uE002').replace('<span>\uE000。\uE001. \uE002</span>','<span>'+(D.trust<0?'\uE000这个月没有新的合作，信任慢慢变淡。\uE001No new cooperation this month, and trust slowly fades.\uE002':D.trust>0?'\uE000大家的日子平稳，信任在慢慢积累。\uE001Life is calm, and trust is slowly building.\uE002':'\uE000没有大事。\uE001Nothing much happened.\uE002')+'</span>')+(w.cat&&w.cat.length?row('cat','\uE000大猫\uE001Big cats\uE002'):'')+row('cash','\uE000资金\uE001Funds\uE002')+row('vis','\uE000游客\uE001Visitors\uE002')+don+'</ul><button class="go" id="nx">'+(f?'\uE000查看结果\uE001See the result\uE002':S.m===12?'\uE000查看年度报告\uE001See the annual report\uE002':TR(`进入 ${S.m+1} 月`,`On to `+MON[S.m]))+'</button>';
   $('nx').onclick=()=>{if(f||S.m===12){S.over=f||'done';report()}else{S.m++;monthStart()}};top0()}
 
 /* ================= 突发事件 ================= */
 let cur=null,lastHud='';
 function incident(q){cur=q;const cfg=incCfg(q),C=q.k==='cattle';
-  pan.innerHTML='<p class="kick">突发事件　'+Z[q.z].n+'</p><h2>'+(C?'狮子正靠近牛群':'灌丛里有钢丝套')+'</h2><p>'+(C?'牧民还没来得及把牛赶回牛棚，天就黑了。派巡护队赶过去，和牧民会合，把牛群带回去。不要追赶狮子，带走牛就好。':'线报说，有三处灌丛可能被人下了套。派巡护队分头搜索，赶在动物踩中之前清掉。')+'</p><p class="acc">'+cfg.teams.map(t=>t.name+'：'+BY[t.by]+'，'+(t.near?'就在附近':'要从远处赶来')).join('；')+'。</p><button class="go" id="gi">到现场指挥</button><button class="txt" id="sk">交给队长处理</button>';
-  $('gi').onclick=()=>live(q,cfg);$('sk').onclick=()=>{$('sk').textContent='队长带队出发了';setTimeout(()=>{const r=Sim.head(cfg);settle('<b>'+r.txt+'。</b>'+incDone(q,r))},40)};top0()}
-function live(q,cfg){const C=q.k==='cattle';$('incOv').hidden=false;$('incR').innerHTML='';$('incK').textContent=Z[q.z].n+'　'+(C?'带开牛群':'清除钢丝套');
-  $('incH').textContent=C?'先选队伍，再点地图上的牛群。队伍赶到后会自动护送牛群回牛棚。红点是牧民。':'先选队伍，再点地图派他们去搜索。橙色圈是线报的范围，走近了才能发现钢丝套，停在旁边就会清除。';
-  $('incC').innerHTML='<button class="chip" id="ps">暂停</button><button class="chip" id="ff">加快</button>';let fast=false,pz=false;
-  $('ps').onclick=()=>{pz=!pz;Sim.pause(pz);$('ps').textContent=pz?'继续':'暂停'};$('ff').onclick=()=>{fast=!fast;Sim.rate(fast?r0*2.4:r0);$('ff').setAttribute('aria-pressed',fast)};
-  lastHud='';const r0=C?.5:.62;cfg.rate=r0;cfg.onTick=()=>{const g=Sim.get();if(!g)return;const h=Math.floor(g.T/60)%24,hud=String(h).padStart(2,'0')+':'+String(Math.floor(g.T%60)).padStart(2,'0')+(C?(g.escort?'　护送中':''):'　还剩 '+g.left+' 个');const key=hud+g.msg+g.sel+g.teams.map(t=>t.moving+''+t.esc+t.wait).join();if(key===lastHud)return;lastHud=key;
-    $('hud').textContent=hud;if($('incM').textContent!==g.msg)$('incM').textContent=g.msg;
-    $('incT').innerHTML=g.teams.map(t=>'<button class="tm" id="tm'+t.i+'" aria-pressed="'+(t.i===g.sel)+'"><span>'+t.name+'　'+BY[t.by]+'</span><small>'+(t.wait?'正在集合':t.esc?'护送牛群':t.moving?'赶路中':'待命')+'</small></button>').join('')};
+  pan.innerHTML='<p class="kick">\uE000突发事件　\uE001Incident · \uE002'+Z[q.z].n+'</p><h2>'+(C?'\uE000狮子正靠近牛群\uE001Lions are approaching cattle\uE002':'\uE000灌丛里有钢丝套\uE001Snares in the thicket\uE002')+'</h2><p>'+(C?'\uE000牧民还没来得及把牛赶回牛棚，天就黑了。派巡护队赶过去，和牧民会合，把牛群带回去。不要追赶狮子，带走牛就好。\uE001Night fell before the herder could bring the cattle home. Send patrols to join him and walk the herd back to the enclosure. Do not chase the lions; just lead the cattle away.\uE002':'\uE000线报说，有三处灌丛可能被人下了套。派巡护队分头搜索，赶在动物踩中之前清掉。\uE001Snares may have been set in three thickets, according to a tip-off. Split up your teams and clear them before an animal steps in.\uE002')+'</p><p class="acc">'+cfg.teams.map(t=>t.name+'\uE000：\uE001: \uE002'+BY[t.by]+'\uE000，\uE001, \uE002'+(t.near?'\uE000就在附近\uE001already nearby\uE002':'\uE000要从远处赶来\uE001coming from far away\uE002')).join('\uE000；\uE001; \uE002')+'\uE000。\uE001. \uE002</p><button class="go" id="gi">\uE000到现场指挥\uE001Take command on site\uE002</button><button class="txt" id="sk">\uE000交给队长处理\uE001Leave it to the team leader\uE002</button>';
+  $('gi').onclick=()=>live(q,cfg);$('sk').onclick=()=>{$('sk').textContent='\uE000队长带队出发了\uE001The team leader is on the way\uE002';setTimeout(()=>{const r=Sim.head(cfg);settle('<b>'+r.txt+'\uE000。\uE001. \uE002</b>'+incDone(q,r))},40)};top0()}
+function live(q,cfg){const C=q.k==='cattle';$('incOv').hidden=false;$('incR').innerHTML='';$('incK').textContent=Z[q.z].n+'\uE000　\uE001 · \uE002'+(C?'\uE000带开牛群\uE001Lead the cattle away\uE002':'\uE000清除钢丝套\uE001Clear the snares\uE002');
+  $('incH').textContent=C?'\uE000先选队伍，再点地图上的牛群。队伍赶到后会自动护送牛群回牛棚。红点是牧民。\uE001Choose a team, then tap the herd on the map. Once there, the team escorts the cattle home by itself. The red dot is the herder.\uE002':'\uE000先选队伍，再点地图派他们去搜索。橙色圈是线报的范围，走近了才能发现钢丝套，停在旁边就会清除。\uE001Choose a team, then tap the map to send it searching. Orange circles show the tip-off areas. Snares only show up close, and a team that stops beside one will clear it.\uE002';
+  $('incC').innerHTML='<button class="chip" id="ps">\uE000暂停\uE001Pause\uE002</button><button class="chip" id="ff">\uE000加快\uE001Faster\uE002</button>';let fast=false,pz=false;
+  $('ps').onclick=()=>{pz=!pz;Sim.pause(pz);$('ps').textContent=pz?'\uE000继续\uE001Continue\uE002':'\uE000暂停\uE001Pause\uE002'};$('ff').onclick=()=>{fast=!fast;Sim.rate(fast?r0*2.4:r0);$('ff').setAttribute('aria-pressed',fast)};
+  lastHud='';const r0=C?.5:.62;cfg.rate=r0;cfg.onTick=()=>{const g=Sim.get();if(!g)return;const h=Math.floor(g.T/60)%24,hud=String(h).padStart(2,'0')+':'+String(Math.floor(g.T%60)).padStart(2,'0')+(C?(g.escort?'\uE000　护送中\uE001 · escorting\uE002':''):'\uE000　还剩 \uE001 · \uE002'+g.left+'\uE000 个\uE001 left\uE002');const key=hud+g.msg+g.sel+g.teams.map(t=>t.moving+''+t.esc+t.wait).join();if(key===lastHud)return;lastHud=key;
+    $('hud').textContent=hud;if($('incM').textContent!==X(g.msg))$('incM').textContent=g.msg;
+    $('incT').innerHTML=g.teams.map(t=>'<button class="tm" id="tm'+t.i+'" aria-pressed="'+(t.i===g.sel)+'"><span>'+t.name+'\uE000　\uE001 · \uE002'+BY[t.by]+'</span><small>'+(t.wait?'\uE000正在集合\uE001gathering\uE002':t.esc?'\uE000护送牛群\uE001escorting cattle\uE002':t.moving?'\uE000赶路中\uE001on the move\uE002':'\uE000待命\uE001standing by\uE002')+'</small></button>').join('')};
   $('incT').onpointerdown=e=>{const b=e.target.closest('.tm');if(b){Sim.sel(+b.id.slice(2));lastHud=''}};$('incT').onclick=$('incT').onpointerdown;
-  cfg.onEnd=r=>{const t=incDone(q,r);setTimeout(()=>{$('incT').innerHTML='';$('incC').innerHTML='';$('incH').textContent='';$('incM').textContent=r.txt;$('incR').innerHTML='<p class="how" style="color:var(--ink)">'+t+'</p><button class="go" id="ib">回到总图</button>';$('ib').onclick=()=>{Sim.stop();$('incOv').hidden=true;settle(t)};$('ib').scrollIntoView({block:'nearest'})},1500)};
+  cfg.onEnd=r=>{const t=incDone(q,r);setTimeout(()=>{$('incT').innerHTML='';$('incC').innerHTML='';$('incH').textContent='';$('incM').textContent=r.txt;$('incR').innerHTML='<p class="how" style="color:var(--ink)">'+t+'</p><button class="go" id="ib">\uE000回到总图\uE001Back to the map\uE002</button>';$('ib').onclick=()=>{Sim.stop();$('incOv').hidden=true;settle(t)};$('ib').scrollIntoView({block:'nearest'})},1500)};
   $('incOv').scrollTop=0;requestAnimationFrame(()=>Sim.start(cfg))}
 
 /* ================= 年度报告 ================= */
-function grade(){if(S.over!=='done')return['任期提前结束',0];const v=(S.wild+S.trust+S.vis)/3+Math.min(6,S.cash/8000)+S.added*2;return v>=71&&Math.min(S.wild,S.trust,S.vis)>=45?['卓越',4]:v>=61?['优秀',3]:v>=49?['称职',2]:['勉强过关',1]}
-const FAIL={cash:['账上没钱了','巡护员领不到工资，陆续离开。没有人巡护，其他事情也跟着停了。','旺季多存一点，雨季少花一点。先买便宜的摩托车，再考虑巡护车。'],wild:['草原安静了下来','猎物散去，狮群不再回来，客人也没有了来的理由。','先让草场恢复，再清钢丝套。猎物回来，狮子才会回来。'],trust:['土地主集体退租','他们说，这片地留给自己放牛更划算。红线从地图上消失了。','旱季留出放牧走廊，受损的牧民当月就给安排。'],vis:['酒店撤走了','没有客人，酒店付不起租金，关门离开。','减少车辆，保护好狮群，客人自然会来。']};
-function sayZ(g){if(S.over!=='done')return'保护区失败，常常不是因为狮子，是因为人没有得到照顾。再来一次，先从人开始。';const lo=[['trust',S.trust],['wild',S.wild],['vis',S.vis]].sort((a,b)=>a[1]-b[1])[0][0];
-  const a=['','第一年能撑下来，已经不容易。','第一年站稳了，草和人都给了你时间。','你让土地主看到了，留住狮子，日子也能过好。','草长起来了，狮子留下来了，孩子们有教室了。这就是我们一直想做的事。'][g],b={trust:'明年多去村里坐坐，听他们说说难处。',wild:'明年让草场多休息，野生动物自己会找回来。',vis:'明年让客人慢下来，看懂一只狮子，比看见十只更重要。'}[lo];return a+b}
+function grade(){if(S.over!=='done')return['\uE000任期提前结束\uE001Your term ended early\uE002',0];const v=(S.wild+S.trust+S.vis)/3+Math.min(6,S.cash/8000)+S.added*2;return v>=71&&Math.min(S.wild,S.trust,S.vis)>=45?['\uE000卓越\uE001Outstanding\uE002',4]:v>=61?['\uE000优秀\uE001Excellent\uE002',3]:v>=49?['\uE000称职\uE001Competent\uE002',2]:['\uE000勉强过关\uE001Just made it\uE002',1]}
+const FAIL={cash:['\uE000账上没钱了\uE001The money has run out\uE002','\uE000巡护员领不到工资，陆续离开。没有人巡护，其他事情也跟着停了。\uE001Unpaid rangers left one after another. Without patrols, everything else stopped too. \uE002','\uE000旺季多存一点，雨季少花一点。先买便宜的摩托车，再考虑巡护车。\uE001Save more in the high season and spend less in the rains. Buy a cheap motorbike before a patrol vehicle.\uE002'],wild:['\uE000草原安静了下来\uE001The plains have gone quiet\uE002','\uE000猎物散去，狮群不再回来，客人也没有了来的理由。\uE001The prey scattered, the pride never came back, and visitors no longer had a reason to come. \uE002','\uE000先让草场恢复，再清钢丝套。猎物回来，狮子才会回来。\uE001Let the grass recover first, then clear the snares. When the prey returns, the lions will follow.\uE002'],trust:['\uE000土地主集体退租\uE001The landowners have ended their leases\uE002','\uE000他们说，这片地留给自己放牛更划算。红线从地图上消失了。\uE001They said the land was worth more to them for grazing. The red line disappeared from the map. \uE002','\uE000旱季留出放牧走廊，受损的牧民当月就给安排。\uE001Leave a grazing corridor open in the dry season, and help herders who lose cattle in the same month.\uE002'],vis:['\uE000酒店撤走了\uE001The lodge has pulled out\uE002','\uE000没有客人，酒店付不起租金，关门离开。\uE001Without guests the lodge could not pay the rent, and closed. \uE002','\uE000减少车辆，保护好狮群，客人自然会来。\uE001Limit vehicles and protect the pride, and guests will come.\uE002']};
+function sayZ(g){if(S.over!=='done')return'\uE000保护区失败，常常不是因为狮子，是因为人没有得到照顾。再来一次，先从人开始。\uE001When a conservancy fails, it is often because the people were not looked after, not because of the lions. Try again, and start with the people.\uE002';const lo=[['trust',S.trust],['wild',S.wild],['vis',S.vis]].sort((a,b)=>a[1]-b[1])[0][0];
+  const a=['','\uE000第一年能撑下来，已经不容易。\uE001Getting through the first year is hard enough. \uE002','\uE000第一年站稳了，草和人都给了你时间。\uE001You found your footing this year. The grass and the people have both given you time. \uE002','\uE000你让土地主看到了，留住狮子，日子也能过好。\uE001You showed the landowners that they can keep the lions and live well too. \uE002','\uE000草长起来了，狮子留下来了，孩子们有教室了。这就是我们一直想做的事。\uE001The grass has grown, the lions have stayed, and the children have classrooms. This is what we have always wanted to do. \uE002'][g],b={trust:'\uE000明年多去村里坐坐，听他们说说难处。\uE001Next year, spend more time in the villages and listen to their difficulties.\uE002',wild:'\uE000明年让草场多休息，野生动物自己会找回来。\uE001Next year, give the grass more rest. The wildlife will find its own way back.\uE002',vis:'\uE000明年让客人慢下来，看懂一只狮子，比看见十只更重要。\uE001Next year, help visitors slow down. Understanding one lion matters more than seeing ten.\uE002'}[lo];return a+b}
 function report(){wipe();const g=grade(),f=FAIL[S.over],ov=$('repOv'),per=S.dv||S.pool/acres(),top=S.log.slice().sort((a,b)=>Math.abs(b.w)-Math.abs(a.w)).slice(0,3).sort((a,b)=>a.m-b.m),end=snap();ov.hidden=false;
-  ov.innerHTML='<div class="rep"><p class="kick">马赛马拉狮子保护地　第一年报告</p><h1>'+(f?f[0]:g[0])+'</h1><p class="lead">'+(f?f[1]+f[2]:'一年过去，草场、狮群和村庄都有了变化。')+'</p>'
-   +'<div class="ba"><figure><canvas id="b0"></canvas><figcaption>1 月</figcaption></figure><figure><canvas id="b1"></canvas><figcaption>'+S.m+' 月</figcaption></figure></div>'
-   +'<div class="rg"><div><h3>三项指标的变化</h3><svg id="ch" role="img" aria-label="全年指标曲线"></svg></div><div><h3>一年的账</h3><div class="ln"><span>接待游客</span><b>'+Math.round(S.guests).toLocaleString('en-US')+' 人次</b></div><div class="ln"><span>土地主每英亩分红</span><b>$'+per.toFixed(1)+'</b></div><div class="ln"><span>固定租金，每英亩</span><b>$10</b></div><div class="ln"><span>收到捐赠</span><b>'+usd(S.donTot)+'</b></div><div class="ln"><span>年末资金</span><b>'+usd(S.cash)+'</b></div><div class="ln"><span>保护区面积</span><b>'+acres().toLocaleString('en-US')+' 英亩</b></div><div class="ln"><span>狮群最长连续停留</span><b>'+S.maxStreak+' 个月</b></div></div></div>'
-   +'<div class="rg"><div><h3>今年最重要的事</h3>'+(top.length?top.map(t=>'<div class="ln"><span>'+t.t+'</span><b>'+t.m+' 月</b></div>').join(''):'<p>平平静静的一年。</p>')+'</div><div><h3>捐款用在了哪里</h3>'+(S.donLog.length?S.donLog.map(t=>'<div class="ln"><span>'+t[0]+'</span><b>'+usd(t[1])+'</b></div>').join(''):'')+'<div class="ln"><span>还没有使用</span><b>'+usd(S.don.patrol+S.don.school)+'</b></div></div></div>'
-   +'<h3 class="h3">今年的大猫</h3>'+(S.born?'<p>今年产下 '+S.born+' 只幼崽，现在活着 '+cubs().length+' 只。野外的幼狮，本来就只有两到四成能活下来。</p>':'')+catRows(true)
-   +'<div class="quote">'+sayZ(g[1])+'<small>星巴点评（试玩版草稿，待星巴审定）</small></div>'
-   +'<div class="share"><img id="shi" alt="年度成绩分享图"><div><h3 style="font-size:19px">分享这一年</h3><p>长按或右键图片保存，发给朋友看看你的草原。</p><button class="go" id="again">再当一年经理</button></div></div><p class="fine">马赛马拉狮子保护地为虚构，人物与事件均为游戏设定。数字是游戏参数，不是野外统计。</p></div>';
-  ov.scrollTop=0;drawMap($('b0'),S.snap,{});drawMap($('b1'),end,{});chart();share(g[0],per,end);$('again').onclick=()=>{ov.hidden=true;begin()}}
-function chart(){const el=$('ch'),W=el.clientWidth||400,H=190,h=S.hist,x=i=>30+i*(W-112)/Math.max(1,h.length-1),y=v=>H-24-v/100*(H-38),L=[['wild','野生动物','#4d6a33'],['trust','社区信任','#a3271c'],['vis','游客体验','#174a5a']];
+  ov.innerHTML=LB+'<div class="rep"><p class="kick">\uE000马赛马拉狮子保护地　第一年报告\uE001Maasai Mara Lion Conservancy · First-year report\uE002</p><h1>'+(f?f[0]:g[0])+'</h1><p class="lead">'+(f?f[1]+f[2]:'\uE000一年过去，草场、狮群和村庄都有了变化。\uE001In one year, the grass, the pride and the villages have all changed.\uE002')+'</p>'
+   +'<div class="ba"><figure><canvas id="b0"></canvas><figcaption>\uE0001 月\uE001Jan\uE002</figcaption></figure><figure><canvas id="b1"></canvas><figcaption>'+mo(S.m)+'</figcaption></figure></div>'
+   +'<div class="rg"><div><h3>\uE000三项指标的变化\uE001How the three measures changed\uE002</h3><svg id="ch" role="img" aria-label="\uE000全年指标曲线\uE001Chart of the year\'s measures\uE002"></svg></div><div><h3>\uE000一年的账\uE001The year\'s accounts\uE002</h3><div class="ln"><span>\uE000接待游客\uE001Guests hosted\uE002</span><b>'+Math.round(S.guests).toLocaleString('en-US')+'\uE000 人次\uE001 visitor-days\uE002</b></div><div class="ln"><span>\uE000土地主每英亩分红\uE001Dividend per acre\uE002</span><b>$'+per.toFixed(1)+'</b></div><div class="ln"><span>\uE000固定租金，每英亩\uE001Fixed rent per acre\uE002</span><b>$10</b></div><div class="ln"><span>\uE000收到捐赠\uE001Donations received\uE002</span><b>'+usd(S.donTot)+'</b></div><div class="ln"><span>\uE000年末资金\uE001Funds at year end\uE002</span><b>'+usd(S.cash)+'</b></div><div class="ln"><span>\uE000保护区面积\uE001Conservancy area\uE002</span><b>'+acres().toLocaleString('en-US')+'\uE000 英亩\uE001 acres\uE002</b></div><div class="ln"><span>\uE000狮群最长连续停留\uE001Longest stay by the pride\uE002</span><b>'+S.maxStreak+'\uE000 个月\uE001 months\uE002</b></div></div></div>'
+   +'<div class="rg"><div><h3>\uE000今年最重要的事\uE001What mattered most this year\uE002</h3>'+(top.length?top.map(t=>'<div class="ln"><span>'+t.t+'</span><b>'+mo(t.m)+'</b></div>').join(''):'<p>\uE000平平静静的一年。\uE001A quiet, uneventful year.\uE002</p>')+'</div><div><h3>\uE000捐款用在了哪里\uE001Where the donations went\uE002</h3>'+(S.donLog.length?S.donLog.map(t=>'<div class="ln"><span>'+t[0]+'</span><b>'+usd(t[1])+'</b></div>').join(''):'')+'<div class="ln"><span>\uE000还没有使用\uE001Not yet spent\uE002</span><b>'+usd(S.don.patrol+S.don.school)+'</b></div></div></div>'
+   +'<h3 class="h3">\uE000今年的大猫\uE001This year\'s big cats\uE002</h3>'+(S.born?'<p>\uE000今年产下 \uE001Born this year: \uE002'+S.born+'\uE000 只幼崽，现在活着 \uE001 cubs. Alive now: \uE002'+cubs().length+'\uE000 只。野外的幼狮，本来就只有两到四成能活下来。\uE001. In the wild, only two to four lion cubs in ten survive.\uE002</p>':'')+catRows(true)
+   +'<div class="quote">'+sayZ(g[1])+'<small>\uE000星巴点评（试玩版草稿，待星巴审定）\uE001Comment by Simba (playtest draft, awaiting his approval)\uE002</small></div>'
+   +'<div class="share"><img id="shi" alt="\uE000年度成绩分享图\uE001Image of the year\'s results to share\uE002"><div><h3 style="font-size:19px">\uE000分享这一年\uE001Share this year\uE002</h3><p>\uE000长按或右键图片保存，发给朋友看看你的草原。\uE001Press and hold, or right-click, to save the image and show friends your grassland.\uE002</p><button class="go" id="again">\uE000再当一年经理\uE001Be the manager for another year\uE002</button></div></div><p class="fine">\uE000马赛马拉狮子保护地为虚构，人物与事件均为游戏设定。数字是游戏参数，不是野外统计。\uE001The Maasai Mara Lion Conservancy is fictional, and so are its people and events. The numbers are game settings, not field statistics.\uE002</p></div>';
+  ov.scrollTop=0;drawMap($('b0'),S.snap,{});drawMap($('b1'),end,{});chart();share(g[0],per,end);redo=()=>{drawMap($('b0'),S.snap,{});drawMap($('b1'),end,{});share(g[0],per,end)};$('again').onclick=()=>{ov.hidden=true;redo=null;begin()}}
+function chart(){const el=$('ch'),W=el.clientWidth||400,H=190,h=S.hist,x=i=>30+i*(W-112)/Math.max(1,h.length-1),y=v=>H-24-v/100*(H-38),L=[['wild','\uE000野生动物\uE001Wildlife\uE002','#4d6a33'],['trust','\uE000社区信任\uE001Trust\uE002','#a3271c'],['vis','\uE000游客体验\uE001Visitors\uE002','#174a5a']];
   let o='';for(const v of[0,50,100])o+='<line x1="30" x2="'+(W-82)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#cdbb8d"/><text x="24" y="'+(y(v)+4)+'" text-anchor="end" font-size="13" fill="#64563b">'+v+'</text>';
   const ends=L.map(l=>({l,y:y(h[h.length-1][l[0]])})).sort((a,b)=>a.y-b.y);for(let i=1;i<3;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
   for(const l of L)o+='<polyline fill="none" stroke="'+l[2]+'" stroke-width="2.6" points="'+h.map((q,i)=>x(i)+','+y(q[l[0]])).join(' ')+'"/>';for(const e of ends)o+='<text x="'+(W-76)+'" y="'+(e.y+4)+'" font-size="14" font-weight="600" fill="'+e.l[2]+'">'+e.l[1]+'</text>';
-  o+='<text x="30" y="'+(H-4)+'" font-size="13" fill="#64563b">1 月</text><text x="'+x(h.length-1)+'" y="'+(H-4)+'" text-anchor="end" font-size="13" fill="#64563b">'+h.length+' 月</text>';el.setAttribute('viewBox','0 0 '+W+' '+H);el.innerHTML=o}
+  o+='<text x="30" y="'+(H-4)+'" font-size="13" fill="#64563b">\uE0001 月\uE001Jan\uE002</text><text x="'+x(h.length-1)+'" y="'+(H-4)+'" text-anchor="end" font-size="13" fill="#64563b">'+mo(h.length)+'</text>';el.setAttribute('viewBox','0 0 '+W+' '+H);el.innerHTML=o}
 function share(g,per,end){const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d'),F=(s,b)=>b+' '+s+'px "Noto Serif SC","Songti SC","STSong","SimSun",serif';x.fillStyle='#f3e9cd';x.fillRect(0,0,900,1200);
-  const m=document.createElement('canvas');drawMap(m,end,{w:900,d:1,plain:true});x.drawImage(m,0,130,900,560,0,0,900,560);x.fillStyle='#2b2416';x.font=F(40,600);x.fillText('我守护了一片草原一年',56,650);x.font=F(104,900);x.fillStyle='#a3271c';x.fillText(g,52,770);
-  x.fillStyle='#2b2416';x.font=F(36,600);[['野生动物',Math.round(S.wild)],['社区信任',Math.round(S.trust)],['游客体验',Math.round(S.vis)]].forEach((r,i)=>{x.fillText(r[0],56,860+i*62);x.fillStyle='#d9c99d';x.fillRect(250,834+i*62,470,26);x.fillStyle='#4d6a33';x.fillRect(250,834+i*62,4.7*r[1],26);x.fillStyle='#2b2416';x.fillText(r[1],750,860+i*62)});
-  x.font=F(32,600);x.fillText('狮子 '+ad().length+' 大 '+cubs().length+' 小'+(S.leo.first?'　见到花豹':'')+(S.che.first?'　见到猎豹':'')+'　每英亩分红 $'+per.toFixed(1),56,1065);x.fillStyle='#64563b';x.font=F(28,400);x.fillText('保护区守护者　虚构保护区，试玩版',56,1140);$('shi').src=c.toDataURL('image/jpeg',.88)}
+  const ft=(s,a,b)=>x.fillText(X(s),a,b,796),m=document.createElement('canvas');drawMap(m,end,{w:900,d:1,plain:true});x.drawImage(m,0,130,900,560,0,0,900,560);x.fillStyle='#2b2416';x.font=F(40,600);ft('\uE000我守护了一片草原一年\uE001I looked after a grassland for a year\uE002',56,650);x.font=F(104,900);x.fillStyle='#a3271c';ft(g,52,770);
+  x.fillStyle='#2b2416';x.font=F(36,600);[['\uE000野生动物\uE001Wildlife\uE002',Math.round(S.wild)],['\uE000社区信任\uE001Trust\uE002',Math.round(S.trust)],['\uE000游客体验\uE001Visitors\uE002',Math.round(S.vis)]].forEach((r,i)=>{ft(r[0],56,860+i*62);x.fillStyle='#d9c99d';x.fillRect(250,834+i*62,470,26);x.fillStyle='#4d6a33';x.fillRect(250,834+i*62,4.7*r[1],26);x.fillStyle='#2b2416';x.fillText(r[1],750,860+i*62)});
+  x.font=F(32,600);ft('\uE000狮子 \uE001Lions: \uE002'+ad().length+'\uE000 大 \uE001 adults, \uE002'+cubs().length+'\uE000 小\uE001 cubs\uE002'+(S.leo.first?'\uE000　见到花豹\uE001 · leopard seen\uE002':'')+(S.che.first?'\uE000　见到猎豹\uE001 · cheetah seen\uE002':'')+'\uE000　每英亩分红 $\uE001 · dividend per acre $\uE002'+per.toFixed(1),56,1065);x.fillStyle='#64563b';x.font=F(28,400);ft('\uE000保护区守护者　虚构保护区，试玩版\uE001Conservancy Guardian · fictional conservancy, playtest version\uE002',56,1140);$('shi').src=c.toDataURL('image/jpeg',.88)}
 
+/* ================= 中英文切换 ================= */
+let redo=null;const LB='<button class="lg" data-lg>'+TR('EN',`中文`)+'</button>';
+function applyLang(){document.documentElement.lang=LG.en?'en':'zh-CN';document.title=X('\uE000保护区守护者\uE001Conservancy Guardian\uE002');Sim.lang(LG.en);retext(document.body);
+  if(!$('intro').hidden)ip();else if(!$('repOv').hidden&&redo)redo();else paint()}
+$('ttl').textContent='\uE000保护区守护者\uE001Conservancy Guardian\uE002';$('gm').setAttribute('aria-label','\uE000保护区总图，分成九个片区\uE001Map of the conservancy, divided into nine areas\uE002');$('simCv').setAttribute('aria-label','\uE000片区实时地图，点击指挥巡护队\uE001Live map of the area; tap to direct patrol teams\uE002');for(const e of document.querySelectorAll('[data-lgs]'))e.innerHTML=LB;
+document.addEventListener('click',e=>{if(!e.target.closest('[data-lg]'))return;LG.en=!LG.en;try{localStorage.setItem('guardian.lang',LG.en?'en':'zh')}catch(q){}applyLang()});
 /* ================= 开始 ================= */
 function begin(q){S=q||fresh();if(!q)S.snap=snap();selZ=-1;tab='patrol';$('intro').hidden=true;scrollTo(0,0);monthStart()}
 $('gm').addEventListener('click',e=>{const r=$('gm').getBoundingClientRect(),i=Math.min(2,(e.clientY-r.top)/r.height*3|0)*3+Math.min(2,(e.clientX-r.left)/r.width*3|0);if(open){choose(i);return}selZ=selZ===i?-1:i;paint()});
 S=fresh();S.snap=snap();gauges();
-$('intro').innerHTML='<div class="intro"><canvas id="ic"></canvas><div><h1>保护区守护者</h1><p class="p">你刚接手马赛马拉狮子保护地：五千英亩退化的草场，八个人的巡护队，一座十间房的营地。四只狮子只是偶尔路过。</p><p class="p">用一年时间，照顾好动物、土地主和客人，看看狮群愿不愿意留下来。</p>'+(load()?'<button class="go" id="ct">继续 '+load().m+' 月</button><button class="txt" id="st">重新开始第一年</button>':'<button class="go" id="st">开始第一年</button>')+'<p class="fine">一局 12 个月，约 15 分钟，每月自动存档。本保护地为虚构，人物与事件均为游戏设定。<br>研发：星巴　发布：马赛马拉自然历史中心</p></div></div>';
+$('intro').innerHTML=LB+'<div class="intro"><canvas id="ic"></canvas><div><h1>\uE000保护区守护者\uE001Conservancy Guardian\uE002</h1><p class="p">\uE000你刚接手马赛马拉狮子保护地：五千英亩退化的草场，八个人的巡护队，一座十间房的营地。四只狮子只是偶尔路过。\uE001You have just taken over the Maasai Mara Lion Conservancy: five thousand acres of degraded grassland, a patrol of eight, and a ten-room camp. Four lions only pass through now and then.\uE002</p><p class="p">\uE000用一年时间，照顾好动物、土地主和客人，看看狮群愿不愿意留下来。\uE001You have one year to look after the wildlife, the landowners and the visitors, and to see whether the pride chooses to stay.\uE002</p>'+(load()?'<button class="go" id="ct">'+TR(`继续 ${load().m} 月`,`Continue from `+MON[load().m-1])+'</button><button class="txt" id="st">\uE000重新开始第一年\uE001Start the first year again\uE002</button>':'<button class="go" id="st">\uE000开始第一年\uE001Start the first year\uE002</button>')+'<p class="fine">\uE000一局 12 个月，约 15 分钟，每月自动存档。本保护地为虚构，人物与事件均为游戏设定。\uE00112 months, about 15 minutes, saved automatically each month. This conservancy is fictional, and so are its people and events.\uE002<br>\uE000研发：星巴　发布：马赛马拉自然历史中心\uE001Developed by Simba Qiang Zhuo. Published by Mara Natural History Centre\uE002</p></div></div>';
 const ip=()=>{const s=snap();s.z.forEach(q=>{q.g=Math.min(90,q.g+25);q.p+=20});s.z[8].in=s.z[7].in=s.z[5].in=true;s.pride=8;s.nl=[4,3];s.leo={st:2,z:7};s.che={st:2,z:5};drawMap($('ic'),s,{})};ip();
-$('st').onclick=()=>begin();if($('ct'))$('ct').onclick=()=>begin(load());let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('intro').hidden)ip();else if(S)paint()},150)});
+applyLang();$('st').onclick=()=>begin();if($('ct'))$('ct').onclick=()=>begin(load());let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('intro').hidden)ip();else if(S)paint()},150)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!$('intro').hidden)ip();else paint()});
 window.__g={get S(){return S},set S(v){S=v},fresh,advance,push,check,incNow,incCfg,incDone,nextCards,DEC,SCH,ins,nTeam,grade,setPicks(p){picks=p},applyPicks,incident,live,begin,report,paint,hit,cubs,ad,quality,monthStart};
 }
